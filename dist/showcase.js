@@ -1,0 +1,1 @@
+document.addEventListener('click',event=>{const choice=event.target.closest('[data-sc-choice]');if(!choice)return;const sample=choice.closest('.sc-dialog');for(const item of sample.querySelectorAll('[data-sc-choice]'))item.setAttribute('aria-pressed',String(item===choice));for(const pane of sample.querySelectorAll('.sc-choice'))pane.hidden=pane.id!==choice.dataset.scChoice;});
