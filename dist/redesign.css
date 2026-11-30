@@ -11,3 +11,47 @@ html:not(:lang(en)) :is(.campaign h1,.campaign h1 em,.design-copy strong,.plan h
 html,body{overflow-x:clip}
 .plan-price,.plan-link,.plan-fit{max-width:100%;overflow-wrap:anywhere}
 @media(max-width:420px){html:not(:lang(en)) .plan-grid{grid-template-columns:1fr}html:not(:lang(en)) .plan{padding:18px;border-right:0;border-bottom:1px solid var(--line)}html:not(:lang(en)) .plan:last-child{border-bottom:0}}
+
+/* The raised emblem uses the original transparent studio mark. */
+.seal-stage {
+  position:relative; isolation:isolate; display:grid; place-items:center;
+  min-height:clamp(255px,30vw,420px); overflow:hidden; perspective:900px;
+  background:radial-gradient(ellipse at 50% 51%,#403723 0%,#20231f 40%,transparent 70%);
+}
+.seal-orbit,.seal-orbit::before,.seal-orbit::after {
+  position:absolute; width:min(77%,360px); aspect-ratio:1; border:1px solid #c8a45a40;
+  border-radius:50%; pointer-events:none;
+}
+.seal-orbit::before,.seal-orbit::after {content:'';inset:6%;width:auto}
+.seal-orbit::after {inset:-10%;border-style:dashed;opacity:.45}
+.seal {position:relative;width:clamp(115px,15vw,208px);filter:drop-shadow(0 16px 14px #0008)}
+.seal img {display:block;width:100%;height:auto;filter:drop-shadow(1px 2px 0 #775724) drop-shadow(1px 2px 0 #67461b)}
+.seal::after {content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,#fff4c9bb 50%,transparent 60%) 180% center / 300% 100%;mask:url(assets/logo.png) center/contain no-repeat;opacity:0}
+.project-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
+.project-image {display:block;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.project-image img {display:block;width:100%;height:auto}
+.project-card h3 {font-size:clamp(22px,2.2vw,36px);margin:18px 0 4px;color:var(--ink)}
+.project-card p {color:var(--muted);margin:0 0 12px}
+.plan-grid:not(.detailed) {grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line)}
+.plan-grid:not(.detailed) .plan {border:0;background:var(--paper);padding:clamp(18px,2vw,32px)}
+.plan-grid .plan {scroll-margin-top:100px}
+@media (max-width:800px) {.plan-grid:not(.detailed){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px) {.project-grid,.plan-grid:not(.detailed){grid-template-columns:1fr}.seal-stage{min-height:210px}.seal-orbit{width:190px}.project-card + .project-card{margin-top:10px}}
+@view-transition {navigation:auto}
+@media (prefers-reduced-motion:no-preference) {
+  .seal.arriving {animation:seal-arrival 1.15s cubic-bezier(.22,.7,.2,1) both}
+  .seal.arriving::after {animation:seal-glint 1s .18s both}
+  ::view-transition-old(root){animation:page-out .14s ease-out both}
+  ::view-transition-new(root){animation:page-in .22s ease-out both}
+  main::before {content:'';position:fixed;inset:0 0 auto;height:2px;background:#dfbd78;z-index:99;transform-origin:left;pointer-events:none;animation:gold-line .55s both}
+  @media (hover:hover) and (pointer:fine) {
+    .project-image {transition:transform .22s ease,box-shadow .22s ease}
+    .project-image:hover {transform:perspective(850px) rotateX(2deg) rotateY(-2deg);box-shadow:0 9px 24px #0002}
+  }
+}
+@media (prefers-reduced-motion:reduce) {::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+@keyframes seal-arrival {from{transform:rotateY(-58deg) rotateX(8deg) scale(.92)}to{transform:none}}
+@keyframes seal-glint {0%{opacity:0;background-position:100% center}30%{opacity:.9}100%{opacity:0;background-position:0% center}}
+@keyframes page-in {from{opacity:0}to{opacity:1}}
+@keyframes page-out {to{opacity:0}}
+@keyframes gold-line {0%{transform:scaleX(0)}70%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}

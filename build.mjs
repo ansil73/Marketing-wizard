@@ -3,7 +3,7 @@ import {services,topics} from './content.mjs';
 import {pages,ui} from './labels.mjs';
 import {contactPage,footerContacts,contactWidget} from './contact.mjs';
 import {showcase,showcaseScript} from './showcase.mjs';
-import {campaign,studioText,fit} from './studio.mjs';
+import {campaign,studioText,projectCards} from './studio.mjs';
 const langs=['en','ml','hi'],names=['English','മലയാളം','हिन्दी'];
 const domain=process.env.SITE_ORIGIN?.replace(/\/$/,'')||'';
 const basePath=(process.env.SITE_BASE_PATH || '').replace(/\/$/, '');
@@ -20,18 +20,22 @@ for(const [i,l] of langs.entries())for(const page of paths){
 const st=k=>studioText(k,i);
 const tr=k=>ui[k][i],url=p=>uri(l,p),name=p=>pages[p][i], link=(p,label,cls='')=>`<a class="${cls}" href="${url(p)}">${label}</a>`,btn=(p,label,secondary=false)=>link(p,label,'btn '+(secondary?'secondary':'')),brand=`<a class="brand" href="${url('home')}"><img src="/assets/logo.png" width="42" height="46" alt=""><b>MARKETING<br>WIZARD</b></a>`;
 const price=s=>s.price==null?tr('quote'):'₹'+s.price.toLocaleString('en-IN')+(s===services[2]?tr('monthly'):'');
-const enquiry=s=>`<a class="textlink" href="${url('contact')}?service=${s.id}">${tr('ask')}</a>`;
 const nav=['home','services','pricing','work','about'].map(p=>`<a ${page===p?'aria-current="page"':''} href="${url(p)}">${name(p)}</a>`).join('');
 const header=`<header><div class="wrap top">${brand}<nav class="desktop">${nav}</nav><div class="tools"><details class="drop"><summary aria-label="${tr('language')}">${ico('globe')} <span>${l.toUpperCase()}</span>⌄</summary><div>${langs.map((v,j)=>`<a data-lang="${v}" href="${uri(v,page)}" lang="${v}">${names[j]}</a>`).join('')}</div></details><details class="drop"><summary aria-label="${tr('theme')}">${ico('sun')}</summary><div>${['system','light','dark'].map(v=>`<button data-theme="${v}">${tr(v)}</button>`).join('')}</div></details>${btn('contact',name('contact'))}<details class="drop mobile"><summary aria-label="${tr('menu')}">${ico('menu')}</summary><div>${nav}${link('contact',name('contact'))}</div></details></div></div></header>`;
 const title=x=>`<h1 class="page-title">${x}</h1>`,eyebrow=x=>`<div class="eyebrow"><i></i>${x}</div>`, section=(x,y,more='')=>`<section class="section"><div class="section-head"><h2>${x}</h2>${more}</div>${y}</section>`;
-const cards=(full=false)=>`<div class="plan-grid ${full?'detailed':''}">${services.slice(0,4).map((s,j)=>`<article class="plan" id="${s.id}"><div class="plan-symbol">${ico(['web','manage','social','growth'][j])}</div><p class="plan-fit">${fit[j][i]}</p><h3>${s.name[i]}</h3><div class="plan-price">${price(s)}</div>${full?`<p class="plan-detail">${s.description[i]}</p>`:''}<a class="plan-link" href="${full?url('contact')+'?service='+s.id:url('pricing')+'#'+s.id}">${full?st('quote'):st('more')}</a></article>`).join('')}</div>`;
+const cards=(full=false)=>`<div class="plan-grid ${full?'detailed':''}">${services.map(s=>`
+  <article class="plan" id="${s.id}">
+    <h3>${s.name[i]}</h3><div class="plan-price">${price(s)}</div>
+    ${full?`<p class="plan-detail">${s.description[i]}</p>`:''}
+    <a class="plan-link" href="${full?url('contact')+'?service='+s.id:url('pricing')+'#'+s.id}">${full?st('quote'):st('more')}</a>
+  </article>`).join('')}</div>`;
 const list=(items,accordion=false)=>items.map(v=>accordion?`<details class="question"><summary>${v.title[i]}</summary><p>${v.body[i]}</p></details>`:`<article class="story"><h3>${v.title[i]}</h3><p>${v.body[i]}</p></article>`).join('');
 const cta=()=>`<aside class="cta studio-cta"><div><h2>${st('cta')}</h2><p>${st('ctaSub')}</p></div>${btn('contact',st('start'))}</aside>`;
 let body='';
-if(page==='home')body=campaign(i,l,price(services[0]))+section(st('offers'),cards(),link('pricing',st('plans'),'textlink'))+section(st('portfolio'),showcase(i,true),link('work',st('work'),'textlink'))+`<section class="benefit-spread"><div><h2>${st('why')}</h2><p>${st('whyText')}</p>${link('quality',name('quality'),'textlink')}</div><div class="process"><h3>${tr('how')}</h3><ol>${ui.steps.map(v=>`<li>${v[i]}</li>`).join('')}</ol></div></section>`+section(name('faq'),list(topics.faq.slice(0,3),true))+cta();
-else if(page==='services')body=title(name(page))+cards()+section(tr('addons'),services.slice(4).map(s=>`<article class="offer"><div><h3>${s.name[i]}</h3><p>${s.description[i]}</p></div><div class="fee"><strong>${price(s)}</strong>${enquiry(s)}</div></article>`).join(''))+cta();
-else if(page==='pricing')body=title(st('plans'))+'<p class="intro">'+st('pIntro')+'</p>'+cards(true)+section(tr('addons'),link('services',tr('all'),'textlink'))+cta();
-else if(page==='work')body=title(tr('examples'))+'<p class="intro">'+st('workIntro')+'</p>'+showcase(i)+cta();
+if(page==='home')body=campaign(i,l,price(services[0]))+section(st('completed'),projectCards(i))+section(st('offers'),cards(),link('pricing',st('plans'),'textlink'))+section(st('portfolio'),showcase(i,true),link('work',st('work'),'textlink'))+`<section class="benefit-spread"><div><h2>${st('why')}</h2><p>${st('whyText')}</p>${link('quality',name('quality'),'textlink')}</div><div class="process"><h3>${tr('how')}</h3><ol>${ui.steps.map(v=>`<li>${v[i]}</li>`).join('')}</ol></div></section>`+section(name('faq'),list(topics.faq.slice(0,3),true))+cta();
+else if(page==='services')body=title(name(page))+cards(true)+cta();
+else if(page==='pricing')body=title(st('plans'))+'<p class="intro">'+st('pIntro')+'</p>'+cards(true)+cta();
+else if(page==='work')body=title(st('completed'))+projectCards(i)+section(tr('examples'),'<p class="intro">'+st('workIntro')+'</p>'+showcase(i))+cta();
 else if(page==='contact')body=title(st('start'))+'<p class="intro">'+st('contactIntro')+'</p>'+contactPage(i);
 else if(page==='missing')body=title(name(page))+btn('home',tr('home'));
 else body=title(name(page))+list(topics[page],page==='faq')+cta();

@@ -1,4 +1,5 @@
 const copy={
+completed:['Previous projects','ഞങ്ങൾ ഒരുക്കിയ വെബ്‌സൈറ്റുകൾ','हमारे पिछले प्रोजेक्ट'],
 location:['Independent digital studio in Kerala','കേരളത്തിലെ ഡിജിറ്റൽ സ്റ്റുഡിയോ','केरल का डिजिटल स्टूडियो'],
 head:['Your business.','നിങ്ങളുടെ ബിസിനസ്.','आपका कारोबार।'],
 em:['Beautifully online.','ഓൺലൈനിൽ തിളങ്ങട്ടെ.','ऑनलाइन, नए अंदाज़ में।'],
@@ -19,18 +20,27 @@ contactIntro:['Tell us what you sell and what you want customers to do online. C
 scope:['Included in this package','പാക്കേജിൽ ഉൾപ്പെടുന്നത്','पैकेज में शामिल'],
 cta:['What would you like to build?','നിങ്ങൾക്ക് എന്താണ് ഒരുക്കേണ്ടത്?','आप क्या बनवाना चाहते हैं?'],ctaSub:['Share your idea with our studio and discuss a package that fits.','നിങ്ങളുടെ ആശയം പങ്കുവെക്കൂ. അനുയോജ്യമായ പാക്കേജ് ചർച്ച ചെയ്യാം.','अपना विचार साझा करें और ज़रूरत के अनुसार पैकेज पर बात करें।']
 };
-const projects=[
-{img:'boutique',tab:['Boutique','ബൂട്ടിക്','बुटीक'],name:Array(3).fill('Kasavu House'),line:['Silk for celebrations.','ആഘോഷങ്ങൾക്ക് പട്ട്.','उत्सवों के लिए रेशम।'],type:['Occasionwear collection','ആഘോഷ വസ്ത്രശേഖരം','उत्सवी परिधान संग्रह']},
-{img:'restaurant',tab:['Restaurant','റെസ്റ്റോറന്റ്','रेस्तराँ'],name:Array(3).fill('Uppu'),line:['A taste of home.','വീട്ടിലെ രുചി.','घर का स्वाद।'],type:['Kitchen & seasonal menu','അടുക്കളയും വിഭവങ്ങളും','रसोई और मौसमी मेन्यू']},
-{img:'studio',tab:['Interiors','ഇന്റീരിയർ','इंटीरियर'],name:Array(3).fill('Mann Studio'),line:['Spaces for living.','ജീവിക്കാനുള്ള ഇടങ്ങൾ.','जीने की जगह।'],type:['Interiors portfolio','ഇന്റീരിയർ പോർട്ട്ഫോളിയോ','इंटीरियर पोर्टफ़ोलियो']}
-];
-export const fit=[
-['Launch your first website','ആദ്യ വെബ്‌സൈറ്റ് തുടങ്ങാൻ','अपनी पहली वेबसाइट के लिए'],
-['Keep your website up to date','സൈറ്റ് പുതുക്കി നിലനിർത്താൻ','वेबसाइट अपडेट रखने के लिए'],
-['Publish and promote consistently','പതിവായി പോസ്റ്റും പ്രചാരണവും','नियमित पोस्ट और प्रचार के लिए'],
-['Reach the right audience','യോജിച്ച പ്രേക്ഷകരിലേക്ക് എത്താൻ','सही दर्शकों तक पहुँचने के लिए']];
 export const studioText=(k,i)=>copy[k][i];
 export function campaign(i,l,firstPrice){
 const t=k=>studioText(k,i);
-return `<section class="campaign"><div class="campaign-copy"><div class="studio-location"><i></i>${t('location')}</div><h1>${t('head')}<em>${t('em')}</em></h1><p>${t('intro')}</p><div class="campaign-actions"><a class="btn gold-button" href="/${l}/contact/">${t('start')}</a><a class="plain-action" href="/${l}/pricing/">${t('see')}</a></div><div class="base-price"><span>${t('from')}</span> <b>${firstPrice}</b>${t('priceNote')}</div></div><div class="feature-stage"><div class="stage-label">${t('sample')}</div><div class="stage-screen" aria-live="polite">${projects.map((p,j)=>`<a class="campaign-design cd-${j}" ${j?'hidden':''} data-panel="${j}" href="/${l}/work/#concept-${j}" aria-label="${t('work')} · ${p.tab[i]}"><img width="768" height="512" ${j?'loading="lazy"':'fetchpriority="high"'} src="/assets/${p.img}.webp" alt=""><div class="design-head"><span>${p.name[i]}</span><i aria-hidden="true"></i></div><div class="design-copy"><small>${p.type[i]}</small><strong>${p.line[i]}</strong></div></a>`).join('')}</div><div class="stage-select" role="group" aria-label="${t('category')}">${projects.map((p,j)=>`<button data-project="${j}" aria-pressed="${j===0}">${p.tab[i]}</button>`).join('')}</div></div></section>`;
+return `<section class="campaign"><div class="campaign-copy"><div class="studio-location"><i></i>${t('location')}</div><h1>${t('head')}<em>${t('em')}</em></h1><p>${t('intro')}</p><div class="campaign-actions"><a class="btn gold-button" href="/${l}/contact/">${t('start')}</a><a class="plain-action" href="/${l}/pricing/">${t('see')}</a></div><div class="base-price"><span>${t('from')}</span> <b>${firstPrice}</b>${t('priceNote')}</div></div><div class="seal-stage" aria-hidden="true"><div class="seal-orbit"></div><div class="seal"><img src="/assets/logo.png" width="288" height="329" alt=""></div></div></section>`;
+}
+
+const completed = [
+  { name: 'U Like Caterers & Events', image: 'ulike-project', url: 'https://ansil73.github.io/web/',
+    description: ['A catering and events website with menus to explore before an enquiry.', 'വിഭവങ്ങൾ കണ്ടറിഞ്ഞ് പരിപാടികൾക്കായി അന്വേഷിക്കാൻ ഒരു കാറ്ററിങ് വെബ്‌സൈറ്റ്.', 'खानपान और आयोजनों की वेबसाइट जहाँ मेन्यू देखकर पूछताछ कर सकते हैं।'] },
+  { name: 'Ditto Hub', image: 'ditto-project', url: 'https://ditto-hub.pages.dev/',
+    description: ['A storefront for browsing watches and shoes and ordering through WhatsApp.', 'വാച്ചുകളും ഷൂസും കണ്ടു തിരഞ്ഞെടുത്ത് WhatsApp വഴി ഓർഡർ ചെയ്യാനുള്ള സ്റ്റോർ.', 'घड़ियाँ और जूते पसंद करने और WhatsApp पर ऑर्डर देने के लिए एक स्टोर।'] }
+];
+
+export function projectCards(i) {
+  const visit = ['Visit website', 'വെബ്‌സൈറ്റ് കാണുക', 'वेबसाइट देखें'][i];
+  return '<div class="project-grid">' + completed.map(project => `
+    <article class="project-card">
+      <a class="project-image" aria-label="${project.name} · ${visit}" href="${project.url}">
+        <img loading="lazy" width="880" height="462" src="/assets/${project.image}.webp" alt="">
+      </a>
+      <h3>${project.name}</h3><p>${project.description[i]}</p>
+      <a class="textlink" href="${project.url}">${visit}</a>
+    </article>`).join('') + '</div>';
 }
