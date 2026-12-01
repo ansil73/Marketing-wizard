@@ -16,21 +16,17 @@ export function mountEmblem(stage) {
     move(24*((e.clientX-box.left)/box.width-.5),18*(.5-(e.clientY-box.top)/box.height));
   });
   stage.addEventListener('pointerleave',()=>move(0,0));
-  function orientation(e){if(e.gamma!==null)move(e.gamma*.45,(e.beta-40)*.25)}
-  let tilt=false;
-  const button=stage.querySelector('.tilt-enable');
-  if(window.DeviceOrientationEvent && matchMedia('(pointer:coarse)').matches)button.hidden=false;
-  button.addEventListener('click',async()=>{
-    try{
-      if(!tilt && typeof DeviceOrientationEvent.requestPermission==='function' && await DeviceOrientationEvent.requestPermission()!=='granted')return;
-      tilt=!tilt;button.setAttribute('aria-pressed',String(tilt));sync();
-    }catch{button.hidden=true}
-  });
+  function orientation(event){
+    if(Number.isFinite(event.gamma) && Number.isFinite(event.beta)) {
+      move(event.gamma*.45,(event.beta-40)*.25);
+    }
+  }
+  const touchDevice=matchMedia('(pointer: coarse)');
   function sync(){
     active=visible && !document.hidden && !motion.matches;
     stage.classList.toggle('awake',active);
     window.removeEventListener('deviceorientation',orientation);
-    if(active && tilt)window.addEventListener('deviceorientation',orientation);
+    if(active && touchDevice.matches && window.DeviceOrientationEvent)window.addEventListener('deviceorientation',orientation);
     if(!active){cancelAnimationFrame(pending);x=y=0;paint()}
   }
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(stage);
