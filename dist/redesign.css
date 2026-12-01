@@ -26,7 +26,7 @@ html,body{overflow-x:clip}
 .seal-orbit::after {inset:-10%;border-style:dashed;opacity:.45}
 .seal {position:relative;width:clamp(115px,15vw,208px);filter:drop-shadow(0 16px 14px #0008)}
 .seal img {display:block;width:100%;height:auto;filter:drop-shadow(1px 2px 0 #775724) drop-shadow(1px 2px 0 #67461b)}
-.seal::after {content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,#fff4c9bb 50%,transparent 60%) 180% center / 300% 100%;mask:url(assets/logo.png) center/contain no-repeat;opacity:0}
+.seal::after {content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,#fff4c9bb 50%,transparent 60%) 180% center / 300% 100%;mask:url(assets/emblem.webp) center/contain no-repeat;opacity:0}
 .project-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
 .project-image {display:block;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
 .project-image img {display:block;width:100%;height:auto}

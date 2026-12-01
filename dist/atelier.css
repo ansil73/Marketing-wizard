@@ -76,3 +76,20 @@ body{padding-bottom:68px}.mw-dock{position:fixed;inset:auto 0 0;display:flex;ali
 @media(max-width:1150px){.top .desktop{display:none}.top .mobile{display:block}}
 @media(max-width:620px){.industry-grid{grid-template-columns:1fr}.industry-grid img{height:115px}.tools>.btn{display:none}.spin-card{width:48%}.studio-location{font-size:.72rem}}
 @media(prefers-reduced-motion:reduce){.wall-track{transform:none}.wall button,.tilt-enable{display:none}}
+@font-face{font-family:AtelierDisplay;src:url(assets/display.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:AtelierBody;src:url(assets/body.woff2) format('woff2');font-weight:100 900;font-display:swap}
+body{font-family:AtelierBody,MWMalayalam,MWHindi,sans-serif}
+.campaign-copy h1,.plan h3,.page-title{font-family:AtelierDisplay,MWMalayalam,MWHindi,sans-serif}
+.seal-stage::after{mask-image:radial-gradient(ellipse,#0007,transparent 70%)}
+.sc-dialog[data-variant="1"] .sc-boutique .sc-layout img{visibility:hidden}
+.sc-dialog[data-variant="1"] .sc-boutique .sc-layout{background:repeating-linear-gradient(15deg,#dbcaab 0 2px,#e7d6bb 2px 4px,#c6af90 4px 5px)}
+.sc-dialog[data-variant="1"] .sc-boutique .sc-typography{background:#e8d6bd}
+.sc-dialog[data-variant="1"] .sc-restaurant img{display:none}
+.sc-dialog[data-variant="1"] .sc-restaurant .sc-layout{grid-template-columns:1fr}
+.sc-dialog[data-variant="1"] .sc-studio img{object-position:right;scale:1.08}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+.project-image,.sc-trigger{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Ccircle cx='13' cy='13' r='10' fill='%23161616' stroke='%23edca81'/%3E%3Cpath d='M9 17l8-8m-7 0h7v7' fill='none' stroke='white'/%3E%3C/svg%3E") 13 13,pointer}
+.campaign-actions .btn{transition:translate .17s;translate:var(--mx,0) var(--my,0)}
+}
+.spin-card:focus-visible{outline-offset:-5px}
+@media(max-width:720px){.mw-call{order:0}.mw-chat{order:1}.mw-mobilecontact{order:2}.desktop{display:none}}

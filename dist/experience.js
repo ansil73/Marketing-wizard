@@ -112,3 +112,8 @@ if(!reduce.matches && !modest){
     });for(const evt of ['pointerleave','pointerup','pointercancel'])card.addEventListener(evt,()=>card.classList.remove('tilting'));
   });
 }
+const magnet=one('.campaign-actions .btn');
+if(magnet && matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce.matches){
+  magnet.onpointermove=e=>{const r=magnet.getBoundingClientRect();magnet.style.setProperty('--mx',(e.clientX-r.left-r.width/2)*.055+'px');magnet.style.setProperty('--my',(e.clientY-r.top-r.height/2)*.07+'px')};
+  magnet.onpointerleave=()=>{magnet.style.removeProperty('--mx');magnet.style.removeProperty('--my')};
+}
