@@ -27,7 +27,7 @@ const dictionary={
  manual:['Select and copy the message above.','മുകളിലെ സന്ദേശം തിരഞ്ഞെടുത്ത് പകർത്തൂ.','ऊपर दिया गया संदेश चुनकर कॉपी करें।'],
  choose:['Choose a WhatsApp number','WhatsApp നമ്പർ തിരഞ്ഞെടുക്കൂ','WhatsApp नंबर चुनें'],
  close:['Close','അടയ്ക്കൂ','बंद करें'],
- greeting:['Hello Marketing Wizard, I would like to discuss my business.','നമസ്കാരം Marketing Wizard, എന്റെ ബിസിനസിനെക്കുറിച്ച് സംസാരിക്കാൻ ആഗ്രഹിക്കുന്നു.','नमस्ते Marketing Wizard, मैं अपने व्यवसाय के बारे में बात करना चाहता/चाहती हूँ।'],
+ greeting:['Hello Marketing Wizards, I would like to discuss my business.','നമസ്കാരം Marketing Wizards, എന്റെ ബിസിനസിനെക്കുറിച്ച് സംസാരിക്കാൻ ആഗ്രഹിക്കുന്നു.','नमस्ते Marketing Wizards, मैं अपने व्यवसाय के बारे में बात करना चाहता/चाहती हूँ।'],
  monthly:[' / month',' / മാസം',' / माह'],
  error:['Please complete this field.','ഈ വിവരം നൽകൂ.','कृपया यह जानकारी भरें।'],
  contact:['Contact','ബന്ധപ്പെടൂ','संपर्क करें'],

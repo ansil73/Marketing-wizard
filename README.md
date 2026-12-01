@@ -1,4 +1,4 @@
-# Marketing Wizard
+# Marketing Wizards
 
 A static website for a digital services business in Kerala. Customers can browse the site in English, Malayalam, or Hindi, compare package terms and prices, and prepare service-specific enquiries through WhatsApp.
 
