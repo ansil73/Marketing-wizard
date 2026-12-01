@@ -1,3 +1,4 @@
+import {device} from './experience.mjs';
 const language = ['en','ml','hi'];
 const words = {
   demo:['Demo concept · not a client project','ഡെമോ മാതൃക · ക്ലയന്റ് പ്രോജക്ടല്ല','डेमो डिज़ाइन · ग्राहक का प्रोजेक्ट नहीं'],
@@ -26,7 +27,7 @@ function design(c,i,expanded=false){
 export function showcase(i,compact=false){
  return '<div class="sc-gallery '+(compact?'sc-compact':'sc-full')+'">'+work.map((c,index)=>{
    const id='sc-'+c.key;
-   return `<article class="sc-project" id="concept-${index}"><button type="button" class="sc-trigger" aria-haspopup="dialog" data-modal="${id}" aria-label="${words.open[i]} · ${c.name}">${design(c,i)}</button><div class="sc-project-meta"><span>${c.type[i]}</span><span class="sc-demo">${words.demo[i]}</span></div><h3>${c.name}</h3>${compact?'':'<p class="sc-description">'+c.body[i]+'</p>'}<button class="sc-open" data-modal="${id}" type="button" aria-haspopup="dialog">${words.open[i]}</button>
+   return `<article class="sc-project" data-industry="websites ${['fashion','restaurants','interior'][index]}" id="concept-${index}"><button type="button" class="sc-trigger" aria-haspopup="dialog" data-modal="${id}" aria-label="${words.open[i]} · ${c.name}">${device(design(c,i),c.key)}</button><div class="sc-project-meta"><span>${c.type[i]}</span><span class="sc-demo">${words.demo[i]}</span></div><h3>${c.name}</h3>${compact?'':'<p class="sc-description">'+c.body[i]+'</p>'}<button class="sc-open" data-modal="${id}" type="button" aria-haspopup="dialog">${words.open[i]}</button>
    <dialog class="sc-dialog" id="${id}" aria-labelledby="${id}-title"><div class="sc-dialog-top"><span>${words.demo[i]}</span><button type="button" data-close autofocus aria-label="${words.close[i]}">×</button></div>${design(c,i,true)}<div class="sc-detail"><p class="sc-detail-type">${c.type[i]}</p><h2 id="${id}-title">${c.name}</h2><p>${c.body[i]}</p><h3>${c.section[i]}</h3><div class="sc-switcher">${c.choices.map((choice,j)=>`<button type="button" data-sc-choice="${id}-p${j}" aria-controls="${id}-p${j}" aria-pressed="${j===0}">${choice[0][i]}</button>`).join('')}</div>${c.choices.map((choice,j)=>`<div class="sc-choice" id="${id}-p${j}" ${j===0?'':'hidden'}><h4>${choice[1][i]}</h4><p>${choice[2][i]}</p></div>`).join('')}<a class="btn sc-enquire" href="/${language[i]}/contact/?service=website">${words.enquiry[i]}</a></div></dialog></article>`;
  }).join('')+'</div>';
 }

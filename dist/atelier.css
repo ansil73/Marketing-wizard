@@ -68,3 +68,11 @@ body{padding-bottom:68px}.mw-dock{position:fixed;inset:auto 0 0;display:flex;ali
 .tilt-enable{position:absolute;bottom:1%;z-index:2;font-size:.8rem}
 @media(prefers-reduced-motion:no-preference){.awake .dust i{animation:glimmer 4s var(--delay) ease-in-out infinite alternate}.instrument{transition:transform .2s ease-out}}
 @keyframes glimmer{to{opacity:.25;translate:0 -5px}}
+.industry-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.industry-grid a{position:relative;overflow:hidden;border-radius:10px;display:grid;background:#151516}
+.industry-grid img{width:100%;height:clamp(120px,13vw,220px);object-fit:cover;filter:brightness(.55)}.industry-grid b{position:absolute;bottom:12%;left:8%;color:white;font:clamp(20px,2.4vw,36px) var(--display)}
+.more-menu>div{width:18rem;display:grid;grid-template-columns:1fr 1fr}
+.seal-stage:has(.tilt-enable:not([hidden])){border-radius:20%}
+.pills button{font-size:.92rem}.pills button:focus-visible,.action-switch:focus-visible{outline-offset:1px}
+@media(max-width:1150px){.top .desktop{display:none}.top .mobile{display:block}}
+@media(max-width:620px){.industry-grid{grid-template-columns:1fr}.industry-grid img{height:115px}.tools>.btn{display:none}.spin-card{width:48%}.studio-location{font-size:.72rem}}
+@media(prefers-reduced-motion:reduce){.wall-track{transform:none}.wall button,.tilt-enable{display:none}}

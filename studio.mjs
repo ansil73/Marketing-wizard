@@ -1,8 +1,9 @@
+import {device} from './experience.mjs';
 const copy={
 completed:['Previous projects','ഞങ്ങൾ ഒരുക്കിയ വെബ്‌സൈറ്റുകൾ','हमारे पिछले प्रोजेक्ट'],
 location:['Independent digital studio in Kerala','കേരളത്തിലെ ഡിജിറ്റൽ സ്റ്റുഡിയോ','केरल का डिजिटल स्टूडियो'],
-head:['Your business.','നിങ്ങളുടെ ബിസിനസ്.','आपका कारोबार।'],
-em:['Beautifully online.','ഓൺലൈനിൽ തിളങ്ങട്ടെ.','ऑनलाइन, नए अंदाज़ में।'],
+head:['Give your business','നിങ്ങളുടെ ബിസിനസിന്','अपने कारोबार को दें'],
+em:['a digital home.','ഒരു ഡിജിറ്റൽ വിലാസം.','एक डिजिटल पहचान।'],
 intro:['We design websites, shape brands and manage social media for Kerala businesses. Give your customers a place to browse, choose and get in touch.','കേരളത്തിലെ ബിസിനസുകൾക്കായി വെബ്‌സൈറ്റുകളും ബ്രാൻഡ് ഡിസൈനും സോഷ്യൽ മീഡിയ സേവനങ്ങളും ഒരുക്കുന്നു. ഉൽപ്പന്നങ്ങൾ കാണാനും തിരഞ്ഞെടുക്കാനും നിങ്ങളെ ബന്ധപ്പെടാനും ഉപഭോക്താക്കൾക്ക് ഒരിടം.','केरल के कारोबारों के लिए हम वेबसाइट बनाते हैं, ब्रांड डिज़ाइन करते हैं और सोशल मीडिया सँभालते हैं। ग्राहकों को आपके उत्पाद देखने, चुनने और आपसे बात करने की एक जगह दें।'],
 start:['Discuss your project','പ്രോജക്ടിനെക്കുറിച്ച് സംസാരിക്കാം','अपने प्रोजेक्ट पर बात करें'],see:['View packages','പാക്കേജുകൾ കാണുക','पैकेज देखें'],
 from:['Website creation','വെബ്‌സൈറ്റ് നിർമ്മാണം','वेबसाइट निर्माण'],priceNote:[' · project fee',' · പ്രോജക്ട് നിരക്ക്',' · प्रोजेक्ट शुल्क'],
@@ -36,9 +37,9 @@ const completed = [
 export function projectCards(i) {
   const visit = ['Visit website', 'വെബ്‌സൈറ്റ് കാണുക', 'वेबसाइट देखें'][i];
   return '<div class="project-grid">' + completed.map(project => `
-    <article class="project-card">
+    <article class="project-card" data-industry="websites ${project.image.startsWith('ulike')?'restaurants':'fashion'}">
       <a class="project-image" aria-label="${project.name} · ${visit}" href="${project.url}">
-        <img loading="lazy" width="880" height="462" src="/assets/${project.image}.webp" alt="">
+        ${device(`<img loading="lazy" width="880" height="462" src="/assets/${project.image}.webp" alt="">`,project.image)}
       </a>
       <h3>${project.name}</h3><p>${project.description[i]}</p>
       <a class="textlink" href="${project.url}">${visit}</a>
