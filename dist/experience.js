@@ -2,6 +2,17 @@ const one=(q,root=document)=>root.querySelector(q);
 const all=(q,root=document)=>Array.from(root.querySelectorAll(q));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const modest=(navigator.deviceMemory && navigator.deviceMemory<4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency<=2);
+document.documentElement.classList.toggle('economy',Boolean(modest));
+const enhanceImages=()=>{
+  for(const img of all('img[loading=lazy]')){
+    if(img.complete)continue;
+    img.classList.add('developing');
+    const finish=()=>img.classList.remove('developing');
+    img.addEventListener('load',finish,{once:true});
+    img.addEventListener('error',finish,{once:true});
+  }
+};
+enhanceImages();
 const hero=one('.seal-stage');
 if(hero && !reduce.matches && !modest){
   const observer=new IntersectionObserver(async ([entry])=>{
@@ -42,7 +53,11 @@ const initialFilter=all('[data-filter]').find(b=>b.dataset.filter===industry);if
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.group)selectTab(b);
-  if(b.dataset.category)selectPackage(b);
+  if(b.dataset.category){
+    const grid=one('.plan-grid');
+    grid.classList.add('switching');
+    selectPackage(b);
+  }
   if(b.hasAttribute('data-compare'))b.setAttribute('aria-pressed',one('.plan-grid').classList.toggle('compare'));
   if(b.dataset.filter)filterWork(b);
   if(b.dataset.device){pressed(b,'device');document.body.dataset.device=b.dataset.device}

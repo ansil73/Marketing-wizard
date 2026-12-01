@@ -48,7 +48,7 @@ const html=`<!doctype html><html lang="${l}"><head><meta charset="utf-8"><meta n
 write(uri(l,page).slice(1)+'index.html',html);if(page==='missing')write(l+'/404.html',html);
 }
 write('index.html','<!doctype html><html lang="en"><meta charset="utf-8"><title>MARKETING WIZARDS</title><script>let l;try{l=localStorage.mwLang}catch{}location.replace('+JSON.stringify("./")+' +(["en","ml","hi"].includes(l)?l:"en")+"/")</script><a href="/en/">English</a> · <a href="/ml/">മലയാളം</a> · <a href="/hi/">हिन्दी</a></html>');
-write('404.html','<!doctype html><html lang="en"><title>MARKETING WIZARDS</title><script>let l=location.pathname.slice('+basePath.length+').split("/")[1];location.replace('+JSON.stringify(basePath+"/")+' +(["en","ml","hi"].includes(l)?l:"en")+"/missing/")</script><a href="/en/">MARKETING WIZARDS</a></html>');
+write('404.html','<!doctype html><html lang="en"><title>MARKETING WIZARDS</title><script>let l=location.pathname.slice('+basePath.length+').split("/")[1];location.replace('+JSON.stringify(basePath+"/")+' +(["en","ml","hi"].includes(l)?l:"en")+"/missing/")</script><a href="'+basePath+'/en/">MARKETING WIZARDS</a></html>');
 if(domain)write('sitemap.xml','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+langs.flatMap(l=>paths.filter(p=>p!=='missing').map(p=>'<url><loc>'+domain+uri(l,p)+'</loc></url>')).join('')+'</urlset>');
 write('robots.txt',domain?'User-agent: *\nAllow: /\nSitemap: '+domain+'/sitemap.xml':'User-agent: *\nDisallow: /');
 

@@ -93,3 +93,19 @@ body{font-family:AtelierBody,MWMalayalam,MWHindi,sans-serif}
 }
 .spin-card:focus-visible{outline-offset:-5px}
 @media(max-width:720px){.mw-call{order:0}.mw-chat{order:1}.mw-mobilecontact{order:2}.desktop{display:none}}
+
+@media (prefers-reduced-motion:no-preference) {
+  :root:not(.economy) img[loading=lazy]{transition:filter .25s ease-out}
+  :root:not(.economy) img.developing{filter:blur(5px)}
+  :root:not(.economy) [role=tabpanel]:not([hidden]),
+  :root:not(.economy) .switching .plan:not([hidden]){animation:panel-in .22s ease-out}
+  @view-transition{navigation:auto}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+  @supports (animation-timeline:view()) {
+    :root:not(.economy) .industry-grid a img{animation:industry-depth linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+  }
+}
+@keyframes industry-depth{from{transform:translateY(-3%) scale(1.09)}to{transform:translateY(3%) scale(1.09)}}
+@keyframes panel-in{from{opacity:.7;translate:0 4px}}
+.economy .seal,.economy .wall-track,.economy .dust i{animation:none!important}
+.economy .wall button{display:none}

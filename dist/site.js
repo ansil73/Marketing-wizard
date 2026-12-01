@@ -14,7 +14,7 @@ const url=new URL(el.href);url.search=location.search;url.hash=location.hash;el.
 if(!location.pathname.includes('/contact/'))return;
 e.preventDefault();
 const values=Array.from(document.querySelectorAll('form [name]'),x=>[x.name,x.value]);
-try{const response=await fetch(url);if(!response.ok)throw Error();const doc=new DOMParser().parseFromString(await response.text(),'text/html');document.documentElement.lang=doc.documentElement.lang;document.head.querySelectorAll('title,meta[name=description],meta[property],link[hreflang],link[rel=canonical]').forEach(n=>n.remove());doc.head.querySelectorAll('title,meta[name=description],meta[property],link[hreflang],link[rel=canonical]').forEach(n=>document.head.append(n));document.body.replaceWith(doc.body);history.pushState(null,'',url);document.dispatchEvent(new Event('mw:pagechange'));for(const [name,value] of values){const f=document.querySelector('form [name="'+CSS.escape(name)+'"]');if(f)f.value=value}}
+try{const response=await fetch(url);if(!response.ok)throw Error();const doc=new DOMParser().parseFromString(await response.text(),'text/html');document.documentElement.lang=doc.documentElement.lang;document.head.querySelectorAll('title,meta[name=description],meta[name^="twitter:"],meta[property],link[hreflang],link[rel=canonical]').forEach(n=>n.remove());doc.head.querySelectorAll('title,meta[name=description],meta[name^="twitter:"],meta[property],link[hreflang],link[rel=canonical]').forEach(n=>document.head.append(n));document.body.replaceWith(doc.body);history.pushState(null,'',url);document.dispatchEvent(new Event('mw:pagechange'));for(const [name,value] of values){const f=document.querySelector('form [name="'+CSS.escape(name)+'"]');if(f)f.value=value}}
 catch{location.assign(url)}
 }
 });
