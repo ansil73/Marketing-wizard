@@ -27,7 +27,7 @@ See CONTENT.md for editing instructions.
 
 The build generates English, Malayalam and Hindi HTML from shared service records and translated labels. Edit packages, terms and FAQ in `content.mjs`, navigation in `labels.mjs`, and phone/email details in `contact.mjs`. The homepage and completed projects use `studio.mjs`. The three illustrative project dialogs use `showcase.mjs`. Localized interactive components live in `experience.mjs`. Source changes to the browser CSS, JavaScript and assets go directly in `dist/`. Rebuild and commit the generated pages along with the source.
 
-The emblem uses a self-hosted WebP image and CSS perspective. The pointer/tilt module loads when the scene enters view. The mobile tilt button requests orientation permission on browsers that require it. The two completed websites supply the names for the moving portfolio strip. Design studies are labeled independently. The fonts and their licenses are in `dist/assets/`.
+The emblem uses a self-hosted WebP image and CSS perspective. The emblem starts floating when the scene enters view. Pointer input and available motion sensors can steer it. Automatic animation works independently of sensor access and pauses off screen. Reduced-motion and low-power modes show the still emblem. The completed project cards follow the hero. Design studies are labeled independently. The fonts and their licenses are in `dist/assets/`.
 
 ## Domain and publishing
 

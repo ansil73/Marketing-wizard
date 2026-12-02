@@ -4,7 +4,7 @@ import {pages,ui} from './labels.mjs';
 import {contactPage,footerContacts,contactWidget} from './contact.mjs';
 import {showcase,showcaseScript} from './showcase.mjs';
 import {campaign,studioText,projectCards} from './studio.mjs';
-import {category,group,serviceTabs,packageTools,workTools,carousel,wall,processSteps,comparison,industryTiles,planner} from './experience.mjs';
+import {category,group,serviceTabs,packageTools,workTools,carousel,processSteps,comparison,industryTiles,planner} from './experience.mjs';
 const langs=['en','ml','hi'],names=['English','മലയാളം','हिन्दी'];
 const domain='https://marketingwizards.in';
 const basePath=(process.env.SITE_BASE_PATH || '').replace(/\/$/, '');
@@ -35,7 +35,7 @@ const list=(items,accordion=false)=>items.map(v=>accordion?`<details class="ques
 const cta=()=>`<aside class="cta studio-cta"><div><h2>${st('cta')}</h2><p>${st('ctaSub')}</p></div>${btn('contact',st('start'))}</aside>`;
 const groups=()=>serviceTabs(i)+['grow','brand','build'].map(k=>`<div id="panel-${k}" role="tabpanel" aria-labelledby="tab-${k}">${cards(true,services.filter(s=>group(s.id)===k))}</div>`).join('');
 let body='';
-if(page==='home')body=campaign(i,l,price(services[0]))+wall(i)+section(st('completed'),projectCards(i),link('work',name('work'),'textlink'))+carousel(i,l,price)+section(tr('what'),groups())+section(st('portfolio'),showcase(i,true))+industryTiles(i,l)+processSteps(i)+comparison(i)+planner(i)+section(name('faq'),list(topics.faq.slice(0,3),true));
+if(page==='home')body=campaign(i,l,price(services[0]))+section(st('completed'),projectCards(i),link('work',name('work'),'textlink'))+carousel(i,l,price)+section(tr('what'),groups())+section(st('portfolio'),showcase(i,true))+industryTiles(i,l)+processSteps(i)+comparison(i)+planner(i)+section(name('faq'),list(topics.faq.slice(0,3),true));
 else if(page==='services')body=title(name(page))+groups()+cta();
 else if(page==='pricing')body=title(st('plans'))+'<p class="intro">'+st('pIntro')+'</p>'+packageTools(i)+cards(true)+cta();
 else if(page==='work')body=title(name(page))+workTools(i)+'<div class="work-group">'+section(st('completed'),projectCards(i))+'</div><div class="work-group">'+section(tr('examples'),showcase(i))+'</div>'+cta();

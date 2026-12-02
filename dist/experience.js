@@ -14,7 +14,7 @@ const enhanceImages=()=>{
 };
 enhanceImages();
 const hero=one('.seal-stage');
-if(hero && !reduce.matches && !modest){
+if(hero && !modest){
   const observer=new IntersectionObserver(async ([entry])=>{
     if(!entry.isIntersecting)return;
     observer.disconnect();
@@ -99,13 +99,6 @@ if(process){
   let clicked=false;
   nav.forEach((b,i)=>b.onclick=()=>{clicked=true;rows[i].scrollIntoView({block:'center'});step(i);requestAnimationFrame(()=>requestAnimationFrame(()=>clicked=false))});
   const io=new IntersectionObserver(entries=>{if(clicked)return;const entry=entries.filter(e=>e.isIntersecting).at(-1);if(entry)step(rows.indexOf(entry.target))},{rootMargin:'-35% 0px -45%'});rows.forEach(r=>io.observe(r));
-}
-const wall=one('.wall');
-if(wall){
-  const b=one('button',wall);wall.classList.add('play');
-  b.onclick=()=>{const paused=wall.classList.toggle('paused');b.setAttribute('aria-pressed',paused);b.textContent=paused?b.dataset.play:b.dataset.pause};
-  let seen=false;const sync=()=>wall.classList.toggle('offscreen',!seen||document.hidden);
-  new IntersectionObserver(([entry])=>{seen=entry.isIntersecting;sync()}).observe(wall);document.addEventListener('visibilitychange',sync);
 }
 document.addEventListener('submit',e=>{
   const f=e.target;if(!f.matches('.plan-form'))return;e.preventDefault();
