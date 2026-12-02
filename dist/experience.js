@@ -14,13 +14,18 @@ const enhanceImages=()=>{
 };
 enhanceImages();
 const hero=one('.seal-stage');
-if(hero && !modest){
+if(hero){
   const observer=new IntersectionObserver(async ([entry])=>{
-    if(!entry.isIntersecting)return;
+    hero.classList.toggle('awake',entry.isIntersecting && !document.hidden);
+    if(modest || !entry.isIntersecting)return;
     observer.disconnect();
     const {mountEmblem}=await import('./emblem.js');
     mountEmblem(hero);
   });observer.observe(hero);
+  if(modest)document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)hero.classList.remove('awake');
+    else {observer.unobserve(hero);observer.observe(hero)}
+  });
 }
 function selectTab(tab,focus=false){
   all('[role=tab]',tab.parentElement).forEach(b=>{
