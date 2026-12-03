@@ -63,4 +63,10 @@
       form.nextElementSibling.hidden=true;
     }
   });
+  function enableEnquiry(){
+    const submit=document.querySelector('#mw-enquiry button[type=submit]');
+    if(submit)submit.disabled=false;
+  }
+  enableEnquiry();
+  document.addEventListener('mw:pagechange',enableEnquiry);
 })();

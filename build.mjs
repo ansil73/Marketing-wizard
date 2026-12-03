@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import {services,topics} from './content.mjs';
 import {pages,ui} from './labels.mjs';
@@ -13,6 +14,13 @@ const uri=(l,p)=>'/'+l+'/'+(p==='home'?'':p+'/');
 function write(path,data){mkdirSync('dist/'+path.split('/').slice(0,-1).join('/'),{recursive:true});if(path.endsWith('.html') && path !== '404.html'){
   const prefix='../'.repeat(path.split('/').length-1) || './';
   data=data.replace(/\b(href|src)="\/(?!\/)/g, (_,attribute)=>attribute+'="'+prefix);
+}
+if(path.endsWith('.html')){
+  const hashes=Array.from(data.matchAll(/<script>([\s\S]*?)<\/script>/g), match =>
+    "'sha256-"+createHash('sha256').update(match[1]).digest('base64')+"'");
+  const policy=["default-src 'self'", "script-src 'self' "+hashes.join(' '), "style-src 'self' 'unsafe-inline'", "img-src 'self' data:", "object-src 'none'", "base-uri 'none'", "form-action 'none'", "frame-src 'none'"].join('; ');
+  data=data.replace(/<meta charset="utf-8">|<html lang="en">(?=<title>)/, tag =>
+    tag+'<meta http-equiv="Content-Security-Policy" content="'+policy+'"><meta name="referrer" content="strict-origin-when-cross-origin">');
 }
 writeFileSync('dist/'+path,data)}
 const icons={globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>',menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',chat:'<path d="M21 11a9 9 0 0 1-13 8l-5 2 1-5A9 9 0 1 1 21 11Z"/>',web:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20m-17-2h1m2 0h1m-3 6h7m-7 3h10"/>',manage:'<rect x="3" y="3" width="14" height="14" rx="2"/><path d="M8 20h13V7m-15 5 3-3 2 2 3-4"/>',social:'<rect x="4" y="2" width="12" height="20" rx="2"/><path d="m8 8 5 3-5 3Zm10-3 4-2m-4 5h5m-5 3 4 2"/>',growth:'<path d="M3 21h18M5 18v-5m5 5V9m5 9v-7m5 7V4M3 9l6-5 5 2 6-5"/>'};
