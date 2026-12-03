@@ -30,4 +30,4 @@ export function planner(i){return `<section class="section" id="planner"><div cl
  [tr('type',i),'<input name="business" required maxlength="120">'],
  [tr('budget',i),'<select name="budget">'+[tr('undecided',i),'≤ ₹10,000','₹10,001 – ₹25,000','> ₹25,000'].map(s=>'<option>'+s+'</option>').join('')+'</select>'],
  [tr('language',i),'<select name="language">'+['English','മലയാളം','हिन्दी'].map((s,n)=>'<option '+(n===i?'selected':'')+'>'+s+'</option>').join('')+'</select>']
- ].map(([text,field])=>`<label><span>${text}</span>${field}</label>`).join('')}<button class="btn gold-button">${tr('send',i)}</button></form></section>`}
+ ].map(([text,field])=>`<label><span>${text}</span>${field}</label>`).join('')}<button disabled type="submit" class="btn gold-button">${tr('send',i)}</button></form></section>`}

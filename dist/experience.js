@@ -130,3 +130,6 @@ if(magnet && matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce.m
   magnet.onpointermove=e=>{const r=magnet.getBoundingClientRect();magnet.style.setProperty('--mx',(e.clientX-r.left-r.width/2)*.055+'px');magnet.style.setProperty('--my',(e.clientY-r.top-r.height/2)*.07+'px')};
   magnet.onpointerleave=()=>{magnet.style.removeProperty('--mx');magnet.style.removeProperty('--my')};
 }
+
+const plannerSubmit=one('.plan-form button[type=submit]');
+if(plannerSubmit)plannerSubmit.disabled=false;
