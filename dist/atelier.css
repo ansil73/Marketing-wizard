@@ -112,3 +112,109 @@ body{font-family:AtelierBody,MWMalayalam,MWHindi,sans-serif}
 @keyframes industry-depth{from{transform:translateY(-3%) scale(1.09)}to{transform:translateY(3%) scale(1.09)}}
 @keyframes panel-in{from{opacity:.7;translate:0 4px}}
 .economy .seal,.economy .dust i{animation:none!important}
+
+/* Give the existing emblem a continuous backdrop across the opening spread. */
+.campaign::before {
+  background:
+    radial-gradient(ellipse at 78% 48%, rgb(115 81 38 / 24%), transparent 48%),
+    linear-gradient(115deg, #101013 45%, #191715);
+}
+.campaign::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 42%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(rgb(240 207 144 / 6%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(240 207 144 / 6%) 1px, transparent 1px);
+  background-size: 3.5rem 3.5rem;
+  mask-image: radial-gradient(ellipse, black 8%, transparent 69%);
+}
+.campaign .seal-stage {
+  background: radial-gradient(ellipse, #5a432b 0%, rgb(67 53 39 / 65%) 30%, transparent 67%);
+}
+.campaign .base-price {
+  width: fit-content;
+  padding-top: .9rem;
+  border-top: 1px solid #61503c;
+}
+
+/* Each project is a single link, from its device preview to the visit label. */
+.project-card {
+  --project-field: #295b56;
+  --project-shadow: #102724;
+  min-width: 0;
+}
+.project-card[data-industry~="fashion"] {
+  --project-field: #806140;
+  --project-shadow: #32281f;
+}
+.project-feature {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  text-decoration: none;
+}
+.project-feature .project-image {
+  display: grid;
+  place-items: center;
+  padding: clamp(1.7rem, 3.6vw, 3.7rem);
+  border: 0;
+  border-radius: 1.1rem 1.1rem 0 0;
+  background: radial-gradient(ellipse at 20% 0%, var(--project-field), var(--project-shadow) 90%);
+  transform: none;
+  box-shadow: none;
+}
+.project-feature .handset img {object-position: 85% center}
+.project-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  padding: clamp(1.2rem, 2.6vw, 2.35rem);
+}
+.project-category {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  color: var(--accent);
+  font-size: .9rem;
+  font-weight: 600;
+}
+.project-category::before {
+  content: "";
+  width: 1.4rem;
+  height: 2px;
+  background: currentColor;
+}
+.project-caption h3 {
+  margin: .5rem 0;
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3.2vw, 3.2rem);
+  line-height: 1.15;
+}
+.project-caption p {
+  max-width: 44ch;
+  margin-bottom: 1.5rem;
+}
+.project-visit {
+  margin-top: auto;
+  padding-bottom: .15rem;
+  border-bottom: 1px solid var(--accent);
+  font-weight: 600;
+}
+html:not(:lang(en)) .project-caption h3 {line-height: 1.35}
+.project-feature:is(:hover, :focus-visible) .project-visit {color: var(--accent)}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-feature:hover .hardware {transform: rotateX(0) rotateY(0)}
+}
+@media (max-width: 720px) {
+  .campaign::after {inset: 45% 0 0}
+  .project-grid {grid-template-columns: minmax(0, 1fr)}
+  .project-grid .project-card {margin: 0}
+}

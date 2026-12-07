@@ -28,20 +28,28 @@ return `<section class="campaign"><div class="campaign-copy"><div class="studio-
 }
 
 const completed = [
-  { name: 'U Like Caterers & Events', image: 'ulike-project', url: 'https://ansil73.github.io/web/',
+  { name: 'U Like Caterers & Events', image: 'ulike-project', industry: 'restaurants',
+    category: ['Catering & events', 'കാറ്ററിങ് സേവനങ്ങൾ', 'कैटरिंग और आयोजन'], url: 'https://ansil73.github.io/web/',
     description: ['A catering and events website with menus to explore before an enquiry.', 'വിഭവങ്ങൾ കണ്ടറിഞ്ഞ് പരിപാടികൾക്കായി അന്വേഷിക്കാൻ ഒരു കാറ്ററിങ് വെബ്‌സൈറ്റ്.', 'खानपान और आयोजनों की वेबसाइट जहाँ मेन्यू देखकर पूछताछ कर सकते हैं।'] },
-  { name: 'Ditto Hub', image: 'ditto-project', url: 'https://ditto-hub.pages.dev/',
+  { name: 'Ditto Hub', image: 'ditto-project', industry: 'fashion',
+    category: ['Retail catalogue', 'ഉൽപ്പന്ന കാറ്റലോഗ്', 'रिटेल कैटलॉग'], url: 'https://ditto-hub.pages.dev/',
     description: ['A storefront for browsing watches and shoes and ordering through WhatsApp.', 'വാച്ചുകളും ഷൂസും കണ്ടു തിരഞ്ഞെടുത്ത് WhatsApp വഴി ഓർഡർ ചെയ്യാനുള്ള സ്റ്റോർ.', 'घड़ियाँ और जूते पसंद करने और WhatsApp पर ऑर्डर देने के लिए एक स्टोर।'] }
 ];
 
 export function projectCards(i) {
   const visit = ['Visit website', 'വെബ്‌സൈറ്റ് കാണുക', 'वेबसाइट देखें'][i];
   return '<div class="project-grid">' + completed.map(project => `
-    <article class="project-card" data-industry="websites ${project.image.startsWith('ulike')?'restaurants':'fashion'}">
-      <a class="project-image" aria-label="${project.name} · ${visit}" href="${project.url}">
-        ${device(`<img loading="lazy" width="880" height="462" src="/assets/${project.image}.webp" alt="">`,project.image)}
+    <article class="project-card" data-industry="websites ${project.industry}">
+      <a class="project-feature" href="${project.url}" aria-labelledby="${project.image}-title ${project.image}-visit">
+        <div class="project-image">
+          ${device(`<img loading="lazy" width="880" height="462" src="/assets/${project.image}.webp" alt="">`,project.image)}
+        </div>
+        <div class="project-caption">
+          <span class="project-category">${project.category[i]}</span>
+          <h3 id="${project.image}-title">${project.name}</h3>
+          <p>${project.description[i]}</p>
+          <span class="project-visit" id="${project.image}-visit">${visit}</span>
+        </div>
       </a>
-      <h3>${project.name}</h3><p>${project.description[i]}</p>
-      <a class="textlink" href="${project.url}">${visit}</a>
     </article>`).join('') + '</div>';
 }
