@@ -1,5 +1,4 @@
 import {device} from './experience.mjs';
-import {services} from './content.mjs';
 const copy={
 completed:['Previous projects','ഞങ്ങൾ ഒരുക്കിയ വെബ്‌സൈറ്റുകൾ','हमारे पिछले प्रोजेक्ट'],
 location:['Independent digital studio in Kerala','കേരളത്തിലെ ഡിജിറ്റൽ സ്റ്റുഡിയോ','केरल का डिजिटल स्टूडियो'],
@@ -23,66 +22,48 @@ scope:['Included in this package','പാക്കേജിൽ ഉൾപ്പ�
 cta:['What would you like to build?','നിങ്ങൾക്ക് എന്താണ് ഒരുക്കേണ്ടത്?','आप क्या बनवाना चाहते हैं?'],ctaSub:['Share your idea with our studio and discuss a package that fits.','നിങ്ങളുടെ ആശയം പങ്കുവെക്കൂ. അനുയോജ്യമായ പാക്കേജ് ചർച്ച ചെയ്യാം.','अपना विचार साझा करें और ज़रूरत के अनुसार पैकेज पर बात करें।']
 };
 export const studioText=(k,i)=>copy[k][i];
-const campaigns = [
-  {
+export function campaign(i,l,firstPrice){
+const t=k=>studioText(k,i);
+return `<section class="campaign"><div class="campaign-copy"><div class="studio-location"><i></i>${t('location')}</div><h1>${t('head')}<em>${t('em')}</em></h1><p>${t('intro')}</p><div class="campaign-actions"><a class="btn gold-button" href="/${l}/contact/">${t('start')}</a><a class="plain-action" href="/${l}/pricing/">${t('see')}</a></div><div class="base-price"><span>${t('from')}</span> <b>${firstPrice}</b>${t('priceNote')}</div></div><div class="seal-stage"><div class="instrument" aria-hidden="true"><span class="arc a"></span><span class="arc b"></span><span class="arc c"></span><span class="dust">${Array.from({length:18},(_,n)=>`<i style="--x:${(n*37+9)%100}%;--y:${(n*53+7)%100}%;--delay:-${n%5}s"></i>`).join('')}</span><div class="seal"><img fetchpriority="high" src="/assets/emblem.webp" width="288" height="329" alt=""></div></div></div></section>`;
+}
+
+const features = {
+  build: {
     service: 'website',
-    label: ['Websites', 'വെബ് ഡിസൈൻ', 'वेबसाइट'],
-    heading: copy.head, accent: copy.em, description: copy.intro
+    heading: ['Let customers', 'എന്തൊക്കെയുണ്ട്?', 'ग्राहकों को दिखाएँ'],
+    accent: ['browse your work.', 'ഒറ്റനോട്ടത്തിൽ കാണാം.', 'आपका काम।'],
+    description: ['Show your menu, products or services in one place, with a clear way for customers to ask a question or place an order.', 'മെനുവും ഉൽപ്പന്നങ്ങളും സേവനങ്ങളും ഒരിടത്ത് കാണിക്കാം. സംശയം ചോദിക്കാനും ഓർഡർ നൽകാനും ഉപഭോക്താക്കൾക്ക് എളുപ്പവഴി ഒരുക്കാം.', 'मेन्यू, उत्पाद या सेवाएँ एक जगह दिखाएँ, ताकि ग्राहक आसानी से सवाल पूछ सकें या ऑर्डर दे सकें।'],
+    image: 'ulike-project.webp', width: 880, height: 462
   },
-  {
+  brand: {
     service: 'logo',
-    label: ['Branding', 'ബ്രാൻഡിങ്', 'ब्रांडिंग'],
     heading: ['Make a mark', 'നിങ്ങളുടെ ബ്രാൻഡിന്', 'अपने ब्रांड को दें'],
     accent: ['they remember.', 'ഒരു മുഖം നൽകാം.', 'एक अलग पहचान।'],
     description: ['From your logo to your business card, give customers a familiar face to recognise wherever they find you.', 'ലോഗോയിലും ബിസിനസ് കാർഡിലും ഒരേ ശൈലി കൊണ്ടുവരാം. എവിടെ കണ്ടാലും ഉപഭോക്താക്കൾക്ക് നിങ്ങളുടെ ബ്രാൻഡിനെ തിരിച്ചറിയാനാകട്ടെ.', 'लोगो से लेकर बिज़नेस कार्ड तक, एक ऐसा रूप चुनें जिससे ग्राहक आपके ब्रांड को देखते ही पहचान लें।'],
     image: 'hero.webp', width: 768, height: 512
   },
-  {
+  grow: {
     service: 'social-management',
-    label: ['Social media', 'സോഷ്യൽ മീഡിയ', 'सोशल मीडिया'],
     heading: ['Show people', 'നിങ്ങളുടെ കഥ', 'अपने काम की'],
     accent: ['what you do.', 'പങ്കുവയ്ക്കാം.', 'कहानी दिखाएँ।'],
     description: ['Give customers a closer look at your work with posts and reels made for your Facebook and Instagram pages.', 'നിങ്ങളുടെ ഉൽപ്പന്നങ്ങളും ജോലിയുടെ പിന്നാമ്പുറവും ഫേസ്ബുക്ക്, ഇൻസ്റ്റഗ്രാം പോസ്റ്റുകളിലൂടെയും റീലുകളിലൂടെയും ഉപഭോക്താക്കളിലേക്ക് എത്തിക്കാം.', 'फ़ेसबुक और इंस्टाग्राम पर पोस्ट और रील के ज़रिए ग्राहकों को अपने उत्पाद दिखाएँ और बताएँ कि आप कैसे काम करते हैं।'],
     image: 'content-studio.webp', width: 1120, height: 640
   }
-];
+};
 
-export function campaign(i, l, price) {
-  const t = key => studioText(key, i);
-  const groupLabel = ['Explore our services', 'ഞങ്ങളുടെ സേവനങ്ങൾ', 'हमारी सेवाएँ देखें'][i];
-  const pause = ['Pause slideshow', 'സ്ലൈഡുകൾ നിർത്തുക', 'स्लाइड रोकें'][i];
-  const play = ['Play slideshow', 'സ്ലൈഡുകൾ തുടരുക', 'स्लाइड चलाएँ'][i];
-  const layers = render => campaigns.map((slide, n) =>
-    `<span class="deck-layer" data-slide-copy="${n}" aria-hidden="${n !== 0}">${render(slide, n)}</span>`).join('');
-  const fees = layers((slide, n) => {
-    const service = services.find(item => item.id === slide.service);
-    return `<span>${service.name[i]}</span> <b>${price(service)}</b>${n === 0 ? t('priceNote') : ''}`;
-  });
-  const pictures = campaigns.map((slide, n) => slide.image ?
-    `<img class="deck-photo" draggable="false" data-slide-photo="${n}" src="/assets/${slide.image}" alt="" loading="lazy" decoding="async" width="${slide.width}" height="${slide.height}">` : '').join('');
-  const selectors = campaigns.map((slide, n) => `<button type="button" class="deck-choice" data-slide-choice="${n}" aria-pressed="${n === 0}" aria-controls="campaign-words"><span class="deck-index" aria-hidden="true">0${n + 1}</span><span>${slide.label[i]}</span></button>`).join('');
-  const dust = Array.from({length:18}, (_, n) => `<i style="--x:${(n*37+9)%100}%;--y:${(n*53+7)%100}%;--delay:-${n%5}s"></i>`).join('');
-
-  return `<section class="campaign studio-deck" data-active="0" aria-label="${groupLabel}">
-    <div class="campaign-copy" id="campaign-words">
-      <div class="studio-location"><i></i>${t('location')}</div>
-      <h1 class="deck-stack">${layers(slide => `<span class="deck-line">${slide.heading[i]}</span> <em>${slide.accent[i]}</em>`)}</h1>
-      <p class="deck-stack deck-description">${layers(slide => slide.description[i])}</p>
-      <div class="campaign-actions"><a class="btn gold-button" href="/${l}/contact/">${t('start')}</a><a class="plain-action" href="/${l}/pricing/">${t('see')}</a></div>
-      <div class="base-price deck-stack">${fees}</div>
+export function serviceFeature(key, i, l) {
+  const feature = features[key];
+  return `<article class="service-feature">
+    <div class="feature-copy">
+      <h3>${feature.heading[i]} <em>${feature.accent[i]}</em></h3>
+      <p>${feature.description[i]}</p>
+      <a class="textlink" href="/${l}/pricing/#${feature.service}">${studioText('more', i)}</a>
     </div>
-    <div class="deck-art" aria-hidden="true">
-      <div class="deck-frame">${pictures}</div>
-      <div class="seal-stage"><div class="instrument"><span class="arc a"></span><span class="arc b"></span><span class="arc c"></span><span class="dust">${dust}</span><div class="seal"><img draggable="false" fetchpriority="high" src="/assets/emblem.webp" width="288" height="329" alt=""></div></div></div>
+    <div class="feature-art" data-feature-art>
+      <img loading="lazy" decoding="async" draggable="false" src="/assets/${feature.image}"
+        width="${feature.width}" height="${feature.height}" alt="">
     </div>
-    <div class="deck-controls" hidden>
-      <div class="deck-choices" role="group" aria-label="${groupLabel}">${selectors}</div>
-      <button type="button" class="deck-playback" data-pause="${pause}" data-play="${play}" aria-label="${pause}">
-        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path class="deck-pause-icon" d="M6 4v12m8-12v12" fill="none" stroke="currentColor" stroke-width="2"/><path class="deck-play-icon" d="m6 3 10 7-10 7z" fill="currentColor"/></svg>
-      </button>
-    </div>
-    <span class="deck-status" role="status"></span>
-  </section>`;
+  </article>`;
 }
 
 const completed = [
