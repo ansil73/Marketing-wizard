@@ -1,0 +1,97 @@
+(() => {
+  const deck = document.querySelector('.studio-deck');
+  if (!deck) return;
+
+  const choices = [...deck.querySelectorAll('[data-slide-choice]')];
+  const layers = deck.querySelectorAll('[data-slide-copy]');
+  const photos = deck.querySelectorAll('[data-slide-photo]');
+  const controls = deck.querySelector('.deck-controls');
+  const playback = deck.querySelector('.deck-playback');
+  const status = deck.querySelector('.deck-status');
+  const art = deck.querySelector('.deck-art');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const modest = (navigator.deviceMemory && navigator.deviceMemory < 4) ||
+    (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
+  const canRotate = () => !reduced.matches && !modest;
+  let active = 0;
+  let rotating = canRotate();
+  let visible = !('IntersectionObserver' in window);
+  let hovering = false;
+  let timer;
+
+  function schedule() {
+    clearTimeout(timer);
+    if (rotating && visible && !document.hidden && !hovering) {
+      timer = setTimeout(() => select(active + 1), 8000);
+    }
+  }
+
+  function setRotation(enabled) {
+    rotating = enabled && canRotate();
+    playback.hidden = !canRotate();
+    playback.toggleAttribute('data-paused', !rotating);
+    playback.setAttribute('aria-label', rotating ? playback.dataset.pause : playback.dataset.play);
+    schedule();
+  }
+
+  function select(index, manual = false) {
+    if (manual) setRotation(false);
+    active = (index + choices.length) % choices.length;
+    deck.dataset.active = active;
+    choices.forEach((choice, n) => choice.setAttribute('aria-pressed', n === active));
+    layers.forEach(layer => layer.setAttribute('aria-hidden', Number(layer.dataset.slideCopy) !== active));
+    photos.forEach(photo => photo.classList.toggle('is-current', Number(photo.dataset.slidePhoto) === active));
+    if (manual) status.textContent = choices[active].lastElementChild.textContent;
+    schedule();
+  }
+
+  choices.forEach((choice, n) => {
+    choice.addEventListener('click', () => select(n, true));
+    choice.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const destinations = {ArrowLeft: n - 1, ArrowRight: n + 1, Home: 0, End: choices.length - 1};
+      if (!Object.hasOwn(destinations, event.key)) return;
+      event.preventDefault();
+      select(destinations[event.key], true);
+      choices[active].focus({preventScroll: true});
+    });
+  });
+  playback.addEventListener('click', () => {
+    hovering = false;
+    setRotation(!rotating);
+  });
+  deck.addEventListener('focusin', event => {
+    if (!playback.contains(event.target)) setRotation(false);
+  });
+  deck.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') { hovering = true; schedule(); }
+  });
+  deck.addEventListener('pointerleave', () => { hovering = false; schedule(); });
+
+  let origin;
+  art.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    origin = {x: event.clientX, y: event.clientY, id: event.pointerId};
+    art.setPointerCapture(event.pointerId);
+  });
+  art.addEventListener('pointerup', event => {
+    if (!origin || event.pointerId !== origin.id) return;
+    const dx = event.clientX - origin.x;
+    const dy = event.clientY - origin.y;
+    origin = null;
+    if (Math.abs(dx) > 42 && Math.abs(dx) > 1.4 * Math.abs(dy)) select(active + (dx < 0 ? 1 : -1), true);
+  });
+  art.addEventListener('lostpointercapture', () => { origin = null; });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      schedule();
+    }, {threshold: .1}).observe(deck);
+  }
+  document.addEventListener('visibilitychange', schedule);
+  reduced.addEventListener('change', () => setRotation(false));
+  controls.hidden = false;
+  deck.dataset.enhanced = '';
+  setRotation(rotating);
+})();

@@ -218,3 +218,15 @@ html:not(:lang(en)) .project-caption h3 {line-height: 1.35}
   .project-grid {grid-template-columns: minmax(0, 1fr)}
   .project-grid .project-card {margin: 0}
 }
+
+/* A short entrance on navigation and a stagger as completed projects come into view. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(.economy)::view-transition-old(root) {animation: mw-page-out .16s ease-in both}
+  :root:not(.economy)::view-transition-new(root) {animation: mw-page-in .32s cubic-bezier(.2,.7,.25,1) both}
+  :root:not(.economy) .section.reveal.ready:has(.project-grid) {animation: none}
+  :root:not(.economy) .section.reveal.ready .project-card {animation: mw-project-in .52s cubic-bezier(.2,.7,.25,1) both}
+  :root:not(.economy) .section.reveal.ready .project-card:nth-child(2) {animation-delay: 80ms}
+}
+@keyframes mw-page-out {to {opacity: 0}}
+@keyframes mw-page-in {from {opacity: 0; transform: translateY(9px)}}
+@keyframes mw-project-in {from {opacity: .35; transform: translateY(16px)}}

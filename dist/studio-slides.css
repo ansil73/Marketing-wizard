@@ -1,0 +1,157 @@
+.studio-deck {
+  --deck-gold: #edca81;
+  --deck-ease: cubic-bezier(.22,.7,.2,1);
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  column-gap: clamp(18px, 4vw, 76px);
+  row-gap: clamp(24px, 3vw, 48px);
+  padding-block: clamp(36px, 5vw, 78px) clamp(16px, 2.5vw, 36px);
+}
+
+/* The copies share a grid cell so changing language or slide never shifts the controls. */
+.deck-stack {display: grid; align-items: start}
+.deck-layer {grid-area: 1 / 1; min-width: 0}
+.deck-layer[aria-hidden="true"] {visibility: hidden; opacity: 0; pointer-events: none}
+.deck-line {display: block}
+html:lang(en) .studio-deck .campaign-copy h1 {font-size: clamp(44px, 4.85vw, 76px)}
+html:lang(en) .studio-deck .deck-description {max-width: 51ch}
+.studio-deck .deck-description {max-width: 48ch}
+.studio-deck .base-price {max-width: 100%}
+.studio-deck .deck-art {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 1.35;
+  max-height: 480px;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.deck-art .seal-stage {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  z-index: 2;
+  transform-origin: 100% 0;
+}
+.deck-frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #211c19;
+  box-shadow: 0 24px 45px #0005;
+  opacity: 0;
+}
+.deck-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #e2bc733d;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(210deg, #10101375, transparent 30%);
+}
+.deck-photo {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+.deck-photo[data-slide-photo="1"] {object-position: 50% 52%}
+.deck-photo[data-slide-photo="2"] {object-position: 60% 50%}
+.studio-deck:not([data-active="0"]) .deck-frame,
+.deck-photo.is-current {opacity: 1}
+.studio-deck:not([data-active="0"]) .seal-stage {
+  transform: translate(-8px, 8px) scale(.27);
+  background: radial-gradient(ellipse, #151313f2 20%, #1513139c 53%, transparent 71%);
+}
+.deck-controls {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(12px, 2.5vw, 38px);
+}
+.deck-choices {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 2vw, 32px); flex: 1; min-width: 0}
+.deck-choice {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: .7em;
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px 0 4px;
+  font: inherit;
+  font-weight: 600;
+  font-size: clamp(.88rem, 1.2vw, 1.08rem);
+  text-align: start;
+  line-height: 1.45;
+  color: #c6c0b6;
+  border: 0;
+  border-top: 1px solid #615849;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.deck-choice::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 2px;
+  background: var(--deck-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.deck-index {font: italic 1.05em Georgia, serif; color: #c5aa76}
+.deck-choice[aria-pressed="true"], .deck-choice:hover {color: #fff5dc}
+.deck-choice[aria-pressed="true"] .deck-index {color: var(--deck-gold)}
+.deck-choice[aria-pressed="true"]::before {transform: scaleX(1)}
+.deck-playback {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #74654d;
+  background: #171617;
+  color: var(--deck-gold);
+  cursor: pointer;
+}
+.deck-playback:hover {border-color: var(--deck-gold)}
+.deck-play-icon, .deck-playback[data-paused] .deck-pause-icon {display: none}
+.deck-playback[data-paused] .deck-play-icon {display: initial}
+.deck-status {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap}
+
+@media (pointer: fine) {
+  .studio-deck[data-enhanced] .deck-art {cursor: grab}
+  .studio-deck[data-enhanced] .deck-art:active {cursor: grabbing}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(.economy) .studio-deck[data-enhanced] .deck-layer {
+    transition: opacity .3s ease, transform .45s var(--deck-ease), visibility 0s;
+  }
+  :root:not(.economy) .studio-deck[data-enhanced] .deck-layer[aria-hidden="true"] {
+    transform: translateY(8px);
+    transition: opacity .15s ease, transform .22s ease, visibility 0s linear .15s;
+  }
+  :root:not(.economy) .studio-deck[data-enhanced] .deck-photo {transform: scale(1.04); transition: opacity .5s ease, transform .85s var(--deck-ease)}
+  :root:not(.economy) .studio-deck[data-enhanced] .deck-photo.is-current {transform: scale(1)}
+  :root:not(.economy) .deck-frame {transition: opacity .55s ease}
+  :root:not(.economy) .deck-art .seal-stage {transition: transform .65s var(--deck-ease)}
+  :root:not(.economy) .deck-choice::before {transition: transform .42s var(--deck-ease)}
+}
+
+@media (max-width: 720px) {
+  .studio-deck {grid-template-columns: minmax(0, 1fr); gap: 18px; padding-block: 30px 20px}
+  html:lang(en) .studio-deck .campaign-copy h1 {font-size: clamp(38px, 9.5vw, 62px)}
+  html:not(:lang(en)) .studio-deck .campaign-copy h1 {font-size: clamp(1.82rem, 6.8vw, 2.6rem); line-height: 1.32}
+  .studio-deck .deck-art {max-height: 320px; aspect-ratio: 1.68}
+  .deck-choice {display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 2px; padding-top: 7px; font-size: .875rem; overflow-wrap: anywhere}
+  .deck-index {font-size: .83rem}
+  .deck-controls {gap: 10px}
+  .deck-playback {align-self: center}
+  .studio-deck .campaign-actions {margin-block: 17px 12px}
+  .studio-deck .base-price {padding-top: .6rem}
+}
