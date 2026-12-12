@@ -1,4 +1,6 @@
 export function mountEmblem(stage) {
+  const halo = stage.querySelector('.halo');
+  if (halo) new ResizeObserver(() => drawHalo(halo)).observe(halo);
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   let active=false, visible=false, pending=0, x=0, y=0;
   function paint(){
@@ -31,4 +33,37 @@ export function mountEmblem(stage) {
   }
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(stage);
   motion.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);
+}
+
+// Paint the orbital dust once per size. CSS moves the layer with the emblem.
+function drawHalo(canvas) {
+  const context = canvas.getContext('2d');
+  if (!context) return;
+  const ratio = Math.min(devicePixelRatio, 2);
+  const w = canvas.width = Math.round(canvas.clientWidth * ratio);
+  const h = canvas.height = Math.round(canvas.clientHeight * ratio);
+  if (!w || !h) return;
+  let seed = 73;
+  function random() {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  }
+  context.translate(w / 2, h / 2);
+  context.rotate(-.39);
+  for (let n = 0; n < 3800; n++) {
+    const angle = random() * Math.PI * 2;
+    const spread = (random() + random() + random() - 1.5) * (n % 3 ? .11 : .42);
+    const x = Math.cos(angle) * (.405 + spread) * w;
+    const y = Math.sin(angle) * (.217 + spread) * h;
+    const size = (.23 + Math.pow(random(), 6) * 1.12) * ratio;
+    context.fillStyle = n % 4 ? '#edca81' : '#fff9e9';
+    context.globalAlpha = random() * .72;
+    context.beginPath();
+    context.arc(x,y,size,0,2*Math.PI);
+    context.fill();
+    if (n % 137 === 0) {
+      context.fillRect(x - 5*ratio,y,10*ratio,ratio);
+      context.fillRect(x,y - 5*ratio,ratio,10*ratio);
+    }
+  }
 }

@@ -1,11 +1,11 @@
-import {device} from './experience.mjs';
+
 import {services} from './content.mjs';
 const copy={
 completed:['Previous projects','ഞങ്ങൾ ഒരുക്കിയ വെബ്‌സൈറ്റുകൾ','हमारे पिछले प्रोजेक्ट'],
 location:['Independent digital studio in Kerala','കേരളത്തിലെ ഡിജിറ്റൽ സ്റ്റുഡിയോ','केरल का डिजिटल स्टूडियो'],
-head:['Give your business','നിങ്ങളുടെ ബിസിനസിന്','अपने कारोबार को दें'],
-em:['a digital home.','ഒരു ഡിജിറ്റൽ വിലാസം.','एक डिजिटल पहचान।'],
-intro:['We design websites, shape brands and manage social media for Kerala businesses. Give your customers a place to browse, choose and get in touch.','കേരളത്തിലെ ബിസിനസുകൾക്കായി വെബ്‌സൈറ്റുകളും ബ്രാൻഡ് ഡിസൈനും സോഷ്യൽ മീഡിയ സേവനങ്ങളും ഒരുക്കുന്നു. ഉൽപ്പന്നങ്ങൾ കാണാനും തിരഞ്ഞെടുക്കാനും നിങ്ങളെ ബന്ധപ്പെടാനും ഉപഭോക്താക്കൾക്ക് ഒരിടം.','केरल के कारोबारों के लिए हम वेबसाइट बनाते हैं, ब्रांड डिज़ाइन करते हैं और सोशल मीडिया सँभालते हैं। ग्राहकों को आपके उत्पाद देखने, चुनने और आपसे बात करने की एक जगह दें।'],
+head:['Websites &','വെബ്‌സൈറ്റും','वेबसाइट और'],
+em:['Meta Ads.','Meta പരസ്യങ്ങളും.','Meta विज्ञापन।'],
+intro:['We build websites and run Facebook and Instagram ads for Kerala businesses, from the first click to a WhatsApp enquiry.', 'കേരളത്തിലെ ബിസിനസുകൾക്കായി വെബ്‌സൈറ്റുകളും Facebook, Instagram പരസ്യങ്ങളും ഒരുക്കുന്നു. ഉപഭോക്താക്കൾക്ക് നേരിട്ട് WhatsApp വഴി അന്വേഷിക്കാം.', 'केरल के कारोबारों के लिए हम वेबसाइट बनाते हैं और Facebook व Instagram पर विज्ञापन चलाते हैं, ताकि ग्राहक सीधे WhatsApp पर पूछ सकें।'],
 start:['Discuss your project','പ്രോജക്ടിനെക്കുറിച്ച് സംസാരിക്കാം','अपने प्रोजेक्ट पर बात करें'],see:['View packages','പാക്കേജുകൾ കാണുക','पैकेज देखें'],
 from:['Website creation','വെബ്‌സൈറ്റ് നിർമ്മാണം','वेबसाइट निर्माण'],priceNote:[' · project fee',' · പ്രോജക്ട് നിരക്ക്',' · प्रोजेक्ट शुल्क'],
 sample:['Featured design concept','തിരഞ്ഞെടുത്ത ഡിസൈൻ മാതൃക','चुनिंदा डिज़ाइन नमूना'], category:['Choose a concept','മാതൃക തിരഞ്ഞെടുക്കുക','नमूना चुनें'],
@@ -30,20 +30,20 @@ const campaigns = [
     heading: copy.head, accent: copy.em, description: copy.intro
   },
   {
+    service: 'social-management',
+    label: ['Meta Ads', 'Meta പരസ്യങ്ങൾ', 'Meta विज्ञापन'],
+    heading: ['From ad to', 'പരസ്യത്തിൽ നിന്ന്', 'विज्ञापन से'],
+    accent: ['WhatsApp.', 'WhatsApp വരെ.', 'WhatsApp तक।'],
+    description: ['Show a wedding menu to local families on Instagram. Let them ask about dates and guest counts in one tap.', 'വിവാഹ മെനു Instagram വഴി നാട്ടിലെ കുടുംബങ്ങളെ കാണിക്കൂ. തീയതിയും അതിഥികളുടെ എണ്ണവും WhatsApp വഴി ചോദിക്കാം.', 'स्थानीय परिवारों को Instagram पर शादी का मेन्यू दिखाएँ। वे एक टैप में तारीख और मेहमानों की संख्या पर बात कर सकते हैं।'],
+    image: 'restaurant.webp', width: 768, height: 512
+  },
+  {
     service: 'logo',
     label: ['Branding', 'ബ്രാൻഡിങ്', 'ब्रांडिंग'],
     heading: ['Make a mark', 'നിങ്ങളുടെ ബ്രാൻഡിന്', 'अपने ब्रांड को दें'],
     accent: ['they remember.', 'ഒരു മുഖം നൽകാം.', 'एक अलग पहचान।'],
     description: ['From your logo to your business card, give customers a familiar face to recognise wherever they find you.', 'ലോഗോയിലും ബിസിനസ് കാർഡിലും ഒരേ ശൈലി കൊണ്ടുവരാം. എവിടെ കണ്ടാലും ഉപഭോക്താക്കൾക്ക് നിങ്ങളുടെ ബ്രാൻഡിനെ തിരിച്ചറിയാനാകട്ടെ.', 'लोगो से लेकर बिज़नेस कार्ड तक, एक ऐसा रूप चुनें जिससे ग्राहक आपके ब्रांड को देखते ही पहचान लें।'],
     image: 'hero.webp', width: 768, height: 512
-  },
-  {
-    service: 'social-management',
-    label: ['Social media', 'സോഷ്യൽ മീഡിയ', 'सोशल मीडिया'],
-    heading: ['Show people', 'നിങ്ങളുടെ കഥ', 'अपने काम की'],
-    accent: ['what you do.', 'പങ്കുവയ്ക്കാം.', 'कहानी दिखाएँ।'],
-    description: ['Give customers a closer look at your work with posts and reels made for your Facebook and Instagram pages.', 'നിങ്ങളുടെ ഉൽപ്പന്നങ്ങളും ജോലിയുടെ പിന്നാമ്പുറവും ഫേസ്ബുക്ക്, ഇൻസ്റ്റഗ്രാം പോസ്റ്റുകളിലൂടെയും റീലുകളിലൂടെയും ഉപഭോക്താക്കളിലേക്ക് എത്തിക്കാം.', 'फ़ेसबुक और इंस्टाग्राम पर पोस्ट और रील के ज़रिए ग्राहकों को अपने उत्पाद दिखाएँ और बताएँ कि आप कैसे काम करते हैं।'],
-    image: 'content-studio.webp', width: 1120, height: 640
   }
 ];
 
@@ -60,7 +60,7 @@ export function campaign(i, l, price) {
   });
   const pictures = campaigns.map((slide, n) => slide.image ?
     `<img class="deck-photo" draggable="false" data-slide-photo="${n}" src="/assets/${slide.image}" alt="" loading="lazy" decoding="async" width="${slide.width}" height="${slide.height}">` : '').join('');
-  const selectors = campaigns.map((slide, n) => `<button type="button" class="deck-choice" data-slide-choice="${n}" aria-pressed="${n === 0}" aria-controls="campaign-words"><span class="deck-index" aria-hidden="true">0${n + 1}</span><span>${slide.label[i]}</span></button>`).join('');
+  const selectors = campaigns.map((slide, n) => `<button type="button" class="deck-choice" data-slide-choice="${n}" data-service="${slide.service}" aria-pressed="${n === 0}" aria-controls="campaign-words"><span class="deck-index" aria-hidden="true">0${n + 1}</span><span>${slide.label[i]}</span></button>`).join('');
   const dust = Array.from({length:18}, (_, n) => `<i style="--x:${(n*37+9)%100}%;--y:${(n*53+7)%100}%;--delay:-${n%5}s"></i>`).join('');
 
   return `<section class="campaign studio-deck" data-active="0" aria-label="${groupLabel}">
@@ -68,12 +68,19 @@ export function campaign(i, l, price) {
       <div class="studio-location"><i></i>${t('location')}</div>
       <h1 class="deck-stack">${layers(slide => `<span class="deck-line">${slide.heading[i]}</span> <em>${slide.accent[i]}</em>`)}</h1>
       <p class="deck-stack deck-description">${layers(slide => slide.description[i])}</p>
-      <div class="campaign-actions"><a class="btn gold-button" href="/${l}/contact/">${t('start')}</a><a class="plain-action" href="/${l}/pricing/">${t('see')}</a></div>
+      <div class="campaign-actions"><a class="btn gold-button" href="#planner">${t('start')}<span aria-hidden="true"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 14 14 2M3 2h11v11"/></svg></span></a><a class="plain-action" href="/${l}/pricing/">${t('see')}</a></div>
       <div class="base-price deck-stack">${fees}</div>
     </div>
     <div class="deck-art" aria-hidden="true">
-      <div class="deck-frame">${pictures}</div>
-      <div class="seal-stage"><div class="instrument"><span class="arc a"></span><span class="arc b"></span><span class="arc c"></span><span class="dust">${dust}</span><div class="seal"><img draggable="false" fetchpriority="high" src="/assets/emblem.webp" width="288" height="329" alt=""></div></div></div>
+      <div class="deck-frame">${pictures}
+        <div class="ad-route">
+          <small>${['Campaign example','പരസ്യ മാതൃക','विज्ञापन का उदाहरण'][i]}</small>
+          <b>${['Wedding menu','വിവാഹ മെനു','शादी का मेन्यू'][i]}</b>
+          <span>Instagram → WhatsApp</span>
+          <em>${['Available for 200 guests?', '200 പേർക്ക് ഒരുക്കാമോ?', 'क्या 200 मेहमानों के लिए व्यवस्था हो सकती है?'][i]}</em>
+        </div>
+      </div>
+      <div class="seal-stage"><canvas class="halo"></canvas><div class="instrument"><span class="arc a"></span><span class="arc b"></span><span class="arc c"></span><span class="dust">${dust}</span><div class="seal"><img draggable="false" fetchpriority="high" src="/assets/emblem.webp" width="288" height="329" alt=""></div></div></div>
     </div>
     <div class="deck-controls" hidden>
       <div class="deck-choices" role="group" aria-label="${groupLabel}">${selectors}</div>
@@ -85,7 +92,7 @@ export function campaign(i, l, price) {
   </section>`;
 }
 
-const completed = [
+export const completed = [
   { name: 'LK Designers & Developers', image: 'lk-project', industry: 'interior',
     category: ['Home design & construction', 'വീട് രൂപകൽപ്പനയും നിർമാണവും', 'घर का डिज़ाइन और निर्माण'],
     url: 'https://ansil73.github.io/LK-Designers-and-Developers/',
@@ -102,13 +109,21 @@ const completed = [
     description: ['A storefront for browsing watches and shoes and ordering through WhatsApp.', 'വാച്ചുകളും ഷൂസും കണ്ടു തിരഞ്ഞെടുത്ത് WhatsApp വഴി ഓർഡർ ചെയ്യാനുള്ള സ്റ്റോർ.', 'घड़ियाँ और जूते पसंद करने और WhatsApp पर ऑर्डर देने के लिए एक स्टोर।'] }
 ];
 
+export function projectScreen(project) {
+  const phone = project.image.replace('-project','-phone');
+  return `<span class="hardware">
+    <span class="screen"><img loading="lazy" width="880" height="462" src="/assets/${project.image}.webp" alt=""></span>
+    <span class="handset" aria-hidden="true"><img loading="lazy" width="390" height="780" src="/assets/${phone}.webp" alt=""></span>
+  </span>`;
+}
+
 export function projectCards(i) {
   const visit = ['Visit website', 'വെബ്‌സൈറ്റ് കാണുക', 'वेबसाइट देखें'][i];
   return '<div class="project-grid">' + completed.map(project => `
     <article class="project-card" data-industry="websites ${project.industry}">
       <a class="project-feature" href="${project.url}" aria-labelledby="${project.image}-title ${project.image}-visit">
         <div class="project-image">
-          ${device(`<img loading="lazy" width="880" height="462" src="/assets/${project.image}.webp" alt="">`,project.image)}
+          ${projectScreen(project)}
         </div>
         <div class="project-caption">
           <span class="project-category">${project.category[i]}</span>

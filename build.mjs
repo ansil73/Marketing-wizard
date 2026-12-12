@@ -4,8 +4,9 @@ import {services,topics} from './content.mjs';
 import {pages,ui} from './labels.mjs';
 import {contactPage,footerContacts,contactWidget} from './contact.mjs';
 import {showcase,showcaseScript} from './showcase.mjs';
+import {portfolio} from './portfolio.mjs';
 import {campaign,studioText,projectCards} from './studio.mjs';
-import {category,group,serviceTabs,packageTools,workTools,carousel,processSteps,comparison,industryTiles,planner} from './experience.mjs';
+import {category,group,serviceTabs,packageTools,workTools,carousel,processSteps,comparison,planner} from './experience.mjs';
 const langs=['en','ml','hi'],names=['English','മലയാളം','हिन्दी'];
 const domain='https://marketingwizards.in';
 const basePath=(process.env.SITE_BASE_PATH || '').replace(/\/$/, '');
@@ -36,23 +37,28 @@ const title=x=>`<h1 class="page-title">${x}</h1>`,eyebrow=x=>`<div class="eyebro
 const cards=(full=false,items=services)=>`<div class="plan-grid ${full?'detailed':''}">${items.map(s=>`
   <article class="plan" data-tilt data-cat="${category(s.id)}" id="${s.id}">
     <h3>${s.name[i]}</h3><div class="plan-price">${price(s)}</div>
-    ${full?`<p class="plan-detail">${s.description[i]}</p>`:''}
+    ${full?`<ul class="plan-detail">${s.description[i].split(/(?<=[.।])\s+/u).map(line=>`<li>${line}</li>`).join('')}</ul>`:`<p class="plan-detail">${s.description[i].split(/(?<=[.।])\s+/u).slice(0,s.id==='managed-website'?3:2).join(' ')}</p>`}
     <a class="plan-link" href="${full?url('contact')+'?service='+s.id:url('pricing')+'#'+s.id}">${full?st('quote'):st('more')}</a>
   </article>`).join('')}</div>`;
 const list=(items,accordion=false)=>items.map(v=>accordion?`<details class="question"><summary>${v.title[i]}</summary><p>${v.body[i]}</p></details>`:`<article class="story"><h3>${v.title[i]}</h3><p>${v.body[i]}</p></article>`).join('');
 const cta=()=>`<aside class="cta studio-cta"><div><h2>${st('cta')}</h2><p>${st('ctaSub')}</p></div>${btn('contact',st('start'))}</aside>`;
 const groups=()=>serviceTabs(i)+['grow','brand','build'].map(k=>`<div id="panel-${k}" role="tabpanel" aria-labelledby="tab-${k}">${cards(true,services.filter(s=>group(s.id)===k))}</div>`).join('');
 let body='';
-if(page==='home')body=campaign(i,l,price)+section(st('completed'),projectCards(i),link('work',name('work'),'textlink'))+carousel(i,l,price)+section(tr('what'),groups())+section(st('portfolio'),showcase(i,true))+industryTiles(i,l)+processSteps(i)+comparison(i)+planner(i)+section(name('faq'),list(topics.faq.slice(0,3),true));
-else if(page==='services')body=title(name(page))+groups()+cta();
+if(page==='home')body=campaign(i,l,price)+portfolio(i,l)
+  +section(st('offers'),cards(false,services.slice(0,3)),link('pricing',name('pricing'),'textlink'))
+  +processSteps(i)+planner(i)+section(name('faq'),list(topics.faq.slice(0,3),true),link('faq',name('faq'),'textlink'));
+else if(page==='services')body=title(name(page))+groups()+carousel(i,l,price)+cta();
 else if(page==='pricing')body=title(st('plans'))+'<p class="intro">'+st('pIntro')+'</p>'+packageTools(i)+cards(true)+cta();
-else if(page==='work')body=title(name(page))+workTools(i)+'<div class="work-group">'+section(st('completed'),projectCards(i))+'</div><div class="work-group">'+section(tr('examples'),showcase(i))+'</div>'+cta();
+else if(page==='work')body=title(name(page))+workTools(i)+'<div class="work-group">'+section(st('completed'),projectCards(i))+'</div><div class="work-group">'+section(tr('examples'),showcase(i))+'<div data-industry="fashion">'+comparison(i)+'</div>'+'</div>'+cta();
 else if(page==='contact')body=title(st('start'))+'<p class="intro">'+st('contactIntro')+'</p>'+contactPage(i);
+else if(page==='about')body=title(name(page))+`<div class="studio-story">
+  <img width="1120" height="640" src="/assets/content-studio.webp" alt="">
+  <div>${list(topics.about)}${link('work',name('work')+' <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 14 14 2M3 2h11v11"/></svg>','textlink')}</div></div>`+cta();
 else if(page==='missing')body=title(name(page))+btn('home',tr('home'));
 else body=title(name(page))+list(topics[page],page==='faq')+cta();
 const footer=`<footer><div class="wrap foot">${brand}<nav>${paths.filter(p=>p!=='missing').map(p=>link(p,name(p))).join('')}</nav>${footerContacts(i)}</div></footer>`;
-const desc=page==='home'?tr('lead'):name(page)+' · MARKETING WIZARDS · '+tr('studio');
-const html=`<!doctype html><html lang="${l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="/theme.js"></script><title>${page==='home'?tr('studio'):name(page)} | MARKETING WIZARDS</title><meta name="description" content="${esc(desc)}"><meta property="og:site_name" content="Marketing Wizards"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${name(page)} · Marketing Wizards"><meta name="twitter:image" content="${domain}/assets/social-cover.webp"><meta property="og:url" content="${domain}${url(page)}"><meta property="og:title" content="${name(page)} · MARKETING WIZARDS"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${domain}/assets/social-cover.webp">${langs.map(v=>`<link rel="alternate" hreflang="${v}" href="${domain}${uri(v,page)}">`).join('')}${domain?`<link rel="canonical" href="${domain}${url(page)}">`:''}<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/contact.css"><link rel="stylesheet" href="/redesign.css"><link rel="stylesheet" href="/showcase.css"><link rel="stylesheet" href="/atelier.css">${page==='home'?'<link rel="stylesheet" href="/studio-slides.css"><script defer src="/studio-slides.js"></script>':''}<script type="module" src="/experience.js"></script><script defer src="/site.js"></script><script defer src="/contact.js"></script><script defer src="/showcase.js"></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"MARKETING WIZARDS","areaServed":"Kerala"}</script></head><body class="route-${page}"><a class="skip" href="#main">${tr('main')}</a>${header}<main id="main" class="wrap ${page==='home'?'':'inner'}">${body}</main>${footer}${contactWidget(i)}</body></html>`;
+const desc=page==='home'?st('intro'):name(page)+' · MARKETING WIZARDS · '+tr('studio');
+const html=`<!doctype html><html lang="${l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="/theme.js"></script><title>${page==='home'?st('head')+' '+st('em')+' · Kerala':name(page)} | MARKETING WIZARDS</title><meta name="description" content="${esc(desc)}"><meta property="og:site_name" content="Marketing Wizards"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${name(page)} · Marketing Wizards"><meta name="twitter:image" content="${domain}/assets/social-cover.webp"><meta property="og:url" content="${domain}${url(page)}"><meta property="og:title" content="${name(page)} · MARKETING WIZARDS"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${domain}/assets/social-cover.webp">${langs.map(v=>`<link rel="alternate" hreflang="${v}" href="${domain}${uri(v,page)}">`).join('')}${domain?`<link rel="canonical" href="${domain}${url(page)}">`:''}<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/contact.css"><link rel="stylesheet" href="/redesign.css"><link rel="stylesheet" href="/showcase.css"><link rel="stylesheet" href="/atelier.css">${page==='home'?'<link rel="stylesheet" href="/studio-slides.css"><script defer src="/studio-slides.js"></script>':''}<script type="module" src="/experience.js"></script><script defer src="/site.js"></script><script defer src="/contact.js"></script><script defer src="/showcase.js"></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"MARKETING WIZARDS","areaServed":"Kerala"}</script></head><body class="route-${page}"><a class="skip" href="#main">${tr('main')}</a>${header}<main id="main" class="wrap ${page==='home'?'':'inner'}">${body}</main>${footer}${contactWidget(i)}</body></html>`;
 write(uri(l,page).slice(1)+'index.html',html);if(page==='missing')write(l+'/404.html',html);
 }
 write('index.html','<!doctype html><html lang="en"><meta charset="utf-8"><title>MARKETING WIZARDS</title><script>let l;try{l=localStorage.mwLang}catch{}location.replace('+JSON.stringify("./")+' +(["en","ml","hi"].includes(l)?l:"en")+"/")</script><a href="/en/">English</a> · <a href="/ml/">മലയാളം</a> · <a href="/hi/">हिन्दी</a></html>');
