@@ -25,9 +25,13 @@ export function carousel(i,l,price){return `<section class="spin section"><div c
 export function processSteps(i){return `<section class="section process-box"><div class="section-head"><h2>${ui.how[i]}</h2><output>01 / 04</output></div><div class="steps-nav">${ui.steps.map((s,n)=>`<button data-step="${n}" aria-label="${s[i]}" ${n?'':'aria-current="step"'}>0${n+1}</button>`).join('')}</div><progress value="1" max="4" aria-label="${ui.how[i]}"></progress>${ui.steps.map((s,n)=>`<article class="process-row" id="step-${n}"><h3>0${n+1} · ${s[i]}</h3></article>`).join('')}</section>`}
 export function comparison(i){return `<section class="section"><div class="section-head"><h2>${tr('sample',i)}</h2></div><div class="before-demo"><div class="sample before"><strong>Kasavu House</strong><span>${tr('collection',i)}</span></div><div class="sample after"><strong>Kasavu House</strong></div></div><label class="range-label">${tr('before',i)} <input type="range" min="0" max="100" value="48" aria-label="${tr('slider',i)}"> ${tr('after',i)}</label></section>`}
 export function industryTiles(i,l){return `<section class="section"><div class="section-head"><h2>${tr('industries',i)}</h2></div><div class="industry-grid">${[['restaurants','restaurant'],['fashion','boutique'],['interior','studio']].map(([k,img])=>`<a href="/${l}/work/?industry=${k}"><img loading="lazy" width="384" height="192" alt="" src="/assets/${img}.webp"><b>${tr(k,i)}</b></a>`).join('')}</div></section>`}
-export function planner(i){return `<section class="section" id="planner"><div class="section-head"><h2>${tr('plan',i)}</h2></div><form class="plan-form">${[
- [tr('service',i),'<select name="service">'+services.map(s=>'<option>'+s.name[i]+'</option>').join('')+'</select>'],
+export function planner(i){return `<section class="section" id="planner"><div class="section-head"><h2>${tr('plan',i)}</h2></div><form class="plan-form">
+ <output class="brief-progress" aria-live="polite"></output>${[
+ [tr('service',i),'<select name="service">'+services.map(s=>'<option data-id="'+s.id+'">'+s.name[i]+'</option>').join('')+'</select>'],
  [tr('type',i),'<input name="business" required maxlength="120">'],
  [tr('budget',i),'<select name="budget">'+[tr('undecided',i),'≤ ₹10,000','₹10,001 – ₹25,000','> ₹25,000'].map(s=>'<option>'+s+'</option>').join('')+'</select>'],
  [tr('language',i),'<select name="language">'+['English','മലയാളം','हिन्दी'].map((s,n)=>'<option '+(n===i?'selected':'')+'>'+s+'</option>').join('')+'</select>']
- ].map(([text,field])=>`<label><span>${text}</span>${field}</label>`).join('')}<button disabled type="submit" class="btn gold-button">${tr('send',i)}</button></form></section>`}
+ ].map(([text,field])=>`<label><span>${text}</span>${field}</label>`).join('')}<div class="brief-actions">
+ <button type="button" class="action-switch" data-back hidden>${tr('prev',i)}</button>
+ <button type="button" class="btn gold-button" data-next hidden>${tr('next',i)} →</button>
+ <button disabled type="submit" class="btn gold-button">${tr('send',i)}</button></div></form></section>`}

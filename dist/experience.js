@@ -35,7 +35,7 @@ function selectTab(tab,focus=false){
   });
   if(focus)tab.focus();
 }
-const tab=one('[data-group]');if(tab)selectTab(tab);
+const tab=one('[data-group=build]');if(tab)selectTab(tab);
 function pressed(button,attr){
   all('[data-'+attr+']',button.parentElement).forEach(b=>b.setAttribute('aria-pressed',b===button));
 }
@@ -107,6 +107,7 @@ if(process){
 }
 document.addEventListener('submit',e=>{
   const f=e.target;if(!f.matches('.plan-form'))return;e.preventDefault();
+  if (one('[data-next]',f) && !one('[data-next]',f).hidden) {one('[data-next]',f).click();return}
   const dialog=one('.mw-chooser');
   for(const a of all('.mw-choice',dialog)){
     const url=new URL(a.dataset.original||a.href);a.dataset.original||=a.href;

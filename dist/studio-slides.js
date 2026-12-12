@@ -95,3 +95,67 @@
   deck.dataset.enhanced = '';
   setRotation(rotating);
 })();
+
+(() => {
+  const picker = document.querySelector('.industry-picker');
+  const planner = document.querySelector('.plan-form');
+  if (!picker || !planner) return;
+
+  function activate(button) {
+    for (const sibling of button.parentElement.querySelectorAll('button')) {
+      sibling.setAttribute('aria-pressed', sibling === button);
+    }
+  }
+  picker.addEventListener('click', event => {
+    const choice = event.target.closest('button');
+    if (!choice) return;
+    activate(choice);
+    for (const panel of document.querySelectorAll('.case')) {
+      panel.hidden = panel.id !== choice.getAttribute('aria-controls');
+    }
+  });
+  for (const button of document.querySelectorAll('[data-preview]')) {
+    button.onclick = () => {
+      activate(button);
+      button.closest('.case-stage').dataset.device = button.dataset.preview;
+    };
+  }
+  for (const button of document.querySelectorAll('[data-option]')) {
+    button.onclick = () => {
+      activate(button);
+      const stage = button.closest('.sample-stage');
+      stage.dataset.option = button.dataset.option;
+      stage.querySelectorAll('output span').forEach((item, index) => {
+        item.hidden = index !== Number(button.dataset.option);
+      });
+    };
+  }
+
+  const fields = [...planner.querySelectorAll('label')];
+  const next = planner.querySelector('[data-next]');
+  const back = planner.querySelector('[data-back]');
+  const finish = planner.querySelector('[type=submit]');
+  function step(index, focus = true) {
+    fields.forEach((field,n) => field.hidden = Math.floor(n / 2) !== index);
+    back.hidden = index === 0;
+    next.hidden = index === 1;
+    finish.hidden = index === 0;
+    planner.querySelector('output').textContent = '0' + (index + 1) + ' / 02';
+    if (focus) fields[index * 2].querySelector('select').focus();
+  }
+  step(0, false);
+  next.onclick = () => {
+    const business = planner.elements.business;
+    business.value = business.value.trim();
+    if (business.reportValidity()) step(1);
+  };
+  back.onclick = () => step(0);
+  for (const link of document.querySelectorAll('a[href="#planner"]')) {
+    link.addEventListener('click', () => {
+      const id = link.dataset.service || document.querySelector('.deck-choice[aria-pressed=true]').dataset.service;
+      planner.elements.service.querySelector('[data-id="' + id + '"]').selected = true;
+      if (link.dataset.brief) planner.elements.business.value = link.dataset.brief;
+      step(0, false);
+    });
+  }
+})();

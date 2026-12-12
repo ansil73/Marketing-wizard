@@ -18,7 +18,10 @@ try{const response=await fetch(url);if(!response.ok)throw Error();const doc=new 
 catch{location.assign(url)}
 }
 });
-window.addEventListener('popstate',()=>location.reload());
+// A hash jump within the page must retain the selected project and form fields.
+window.addEventListener('popstate',()=>{
+  if (location.pathname.includes('/contact/') && location.pathname.split('/').at(-3) !== document.documentElement.lang) location.reload();
+});
 
 const seal = document.querySelector('.seal');
 if (seal && !matchMedia('(prefers-reduced-motion: reduce)').matches) {

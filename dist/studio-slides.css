@@ -155,3 +155,129 @@ html:lang(en) .studio-deck .deck-description {max-width: 51ch}
   .studio-deck .campaign-actions {margin-block: 17px 12px}
   .studio-deck .base-price {padding-top: .6rem}
 }
+
+/* The brand stage keeps its black and gold surface in both themes. */
+.studio-deck {
+  min-height: 0;
+  padding-block: clamp(42px, 5vw, 96px) 26px;
+  row-gap: clamp(26px, 3vw, 54px);
+}
+.studio-deck::before {
+  background: radial-gradient(ellipse at 76% 46%, #edca8115, transparent 43%), #101013;
+}
+.studio-deck::after {
+  inset: 0;
+  background: url(assets/grain.webp);
+  opacity: .055;
+  mask-image: linear-gradient(to right,transparent,black);
+}
+html:lang(en) .studio-deck .campaign-copy h1 {
+  font-size: clamp(58px, 7.35vw, 112px);
+  line-height: .96;
+  letter-spacing: -.065em;
+  margin-block: .22em .25em;
+}
+html:lang(en) .studio-deck .campaign-copy h1 em {letter-spacing: -.065em;line-height: 1.06}
+html:lang(en) .studio-deck .deck-description {max-width: 43ch;font-size: clamp(17px,1.32vw,21px)}
+.studio-deck .campaign-actions .btn {gap: 1.2em}
+.studio-deck .base-price {border: 0;padding: 0}
+.studio-deck .deck-art {aspect-ratio:1.19;max-height:560px}
+.studio-deck .seal-stage {background: radial-gradient(ellipse,#edca812e,transparent 66%)}
+.studio-deck .instrument .seal {width: 49%;filter:drop-shadow(0 20px 15px #0009)}
+.studio-deck .seal img {filter:drop-shadow(1px 2px 0 #806140) drop-shadow(1px 3px 0 #61503c)}
+.studio-deck .arc.a {width:100%;border-color:#edca8188;box-shadow:0 0 12px #edca8133}
+.studio-deck .arc.b {width:94%;border-color:#edca815c}
+.studio-deck .arc.c {width:85%;border-color:#edca8166}
+.halo {position:absolute;width:116%;height:116%;inset:-8%;mask-image:radial-gradient(ellipse,black 51%,transparent 72%)}
+.studio-deck:not([data-active="0"]) .halo {opacity:0}
+.studio-deck .deck-choice {font-size:clamp(15px,1.24vw,20px);font-weight:500}
+.deck-choice[aria-pressed=true] {color:var(--deck-gold)}
+.ad-route {
+  opacity:0;
+  position:absolute;
+  inset:auto 6% 8%;
+  display:grid;
+  justify-items:start;
+  gap:.4rem;
+  color:#fff9e9;
+  text-shadow:0 1px 6px #101013;
+}
+.studio-deck[data-active="1"] .deck-frame::after {background:linear-gradient(transparent 12%,#101013dc);z-index:0}
+.studio-deck[data-active="1"] .ad-route {opacity:1;z-index:1}
+.ad-route b {font:400 clamp(1.6rem,3vw,3.25rem)/1.2 var(--display)}
+.ad-route em {background:#fff9e9;color:#101013;border-radius:1.1rem 1.1rem 1.1rem 0;padding:.6em 1em;font-style:normal;text-shadow:none}
+.industry-picker {margin-bottom:1.5rem}
+.folio .case {display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(24px,5vw,90px);align-items:center}
+.case-stage,.sample-stage {overflow:hidden;position:relative;border-radius:18px;aspect-ratio:1.48;display:grid;place-items:center}
+.case-stage {
+  background:radial-gradient(ellipse at 30% 0%,var(--project-field),var(--project-shadow));
+  perspective:1200px;
+}
+.case-stage>a {width:78%;margin-top:6%;display:block}
+.case-stage .hardware {transition:transform .5s var(--deck-ease,ease)}
+.case-stage a:hover .hardware {transform:rotateY(0) scale(1.035)}
+.case-mode {position:absolute;inset:5% auto auto 5%;z-index:3}
+.case-mode button {font-size:.8rem;padding:.25rem .8rem;background:#101013c9;color:#fff9e9;border-color:#fff9e950}
+.case-mode button[aria-pressed=true] {background:#fff9e9;color:#101013}
+.case-stage[data-device=mobile] .hardware {width:35%;margin-top:3%}
+.case-notes h3 {font:400 clamp(2rem,3.65vw,4rem)/1.1 var(--display);letter-spacing:-.04em;margin:.35em 0}
+.case-notes p,.ad-idea {color:var(--muted);max-width:45ch}
+.ad-idea {border-top:1px solid var(--line);padding-top:1rem;margin-top:1rem}
+.ad-idea strong {display:block;color:var(--accent)}
+.case-links {display:flex;gap:1.6rem;margin-top:1.4rem;flex-wrap:wrap}
+.sample-stage img {position:absolute;width:100%;height:100%;object-fit:cover;transition:scale .45s}
+.sample-stage[data-option="1"] img {scale:1.2}
+.sample-options {position:absolute;inset:auto 5% 7%;background:#101013e6;color:#fff9e9;border-radius:14px;padding:1.3rem}
+.sample-options button {padding:.45em .8em;border:1px solid #edca8155;background:none;border-radius:2rem;margin-bottom:.45rem}
+.sample-options [aria-pressed=true] {color:#101013;background:#edca81}
+.sample-options output {display:block;font:clamp(1.5rem,3vw,3.4rem)/1.2 var(--display)}
+#planner {display:grid;grid-template-columns:1fr 1.35fr;gap:5%;align-items:center;scroll-margin-top:90px}
+#planner .plan-form {padding:clamp(20px,3vw,44px);grid-template-columns:repeat(2,minmax(0,1fr))}
+.brief-progress,.brief-actions {grid-column:1/-1}
+.brief-progress {color:var(--accent);font-variant-numeric:tabular-nums}
+.brief-actions {display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+#planner label {min-width:0}
+@media(prefers-reduced-motion:no-preference) {
+  :root:not(.economy) .awake .halo {animation:orbit-drift 10s ease-in-out infinite alternate}
+  :root:not(.economy) .case:not([hidden]) .case-notes,
+  :root:not(.economy) .studio-deck[data-active="1"] .ad-route em,
+  :root:not(.economy) .plan-form label:not([hidden]) {animation:rise-in .5s ease both}
+  :root:not(.economy) .studio-deck[data-active="1"] .ad-route em {animation-delay:.45s}
+  :root:not(.economy) .case-stage,:root:not(.economy) .sample-stage {animation:case-in .55s cubic-bezier(.22,.7,.2,1)}
+  .studio-deck .deck-frame,.studio-deck .ad-route {transition:opacity .45s}
+  .studio-deck .deck-photo.is-current {animation:case-in .7s ease}
+}
+@keyframes rise-in {from{opacity:0;translate:0 14px}}
+@keyframes case-in {from{clip-path:inset(0 10% 0 0 round 18px);opacity:.4}to{clip-path:inset(0 round 18px);opacity:1}}
+@keyframes orbit-drift {from{rotate:-5deg}to{rotate:6deg}}
+@media(max-width:960px) {
+  .folio .case {grid-template-columns:1fr 1fr;gap:24px}
+  .case-stage,.sample-stage {aspect-ratio:1.12}
+  .case-stage>a {margin-top:12%}
+  #planner {display:block}
+}
+@media(max-width:720px) {
+  .studio-deck {padding-block:32px 18px;row-gap:18px}
+  html:lang(en) .studio-deck .campaign-copy h1 {font-size:clamp(48px,13vw,74px);margin:.3em 0}
+  html:lang(en) .studio-deck .deck-description {font-size:1rem;line-height:1.5}
+  .studio-deck .deck-art {aspect-ratio:1.49;max-height:335px}
+  .studio-deck .instrument .seal {width:min(44%,190px)}
+  .studio-deck .instrument {max-width:420px;margin:auto}
+  .studio-deck .deck-choice {font-size:.86rem}
+  .studio-deck .campaign-actions {gap:14px}
+  .studio-deck .campaign-actions a {font-size:.86rem}
+  .studio-deck .campaign-actions .btn {gap:.55rem;padding:.8rem .9rem}
+  .studio-deck .base-price {font-size:.82rem}
+  .ad-route {font-size:.8rem}
+  .folio .case {grid-template-columns:1fr}
+  .folio .section-head {align-items:start;flex-wrap:wrap;gap:1rem}
+  .case-stage,.sample-stage {aspect-ratio:1.32}
+  .case-stage[data-device=mobile] {aspect-ratio:1}
+  .case-stage[data-device=mobile] .hardware {width:51%}
+  .case-stage[data-device=mobile]>a {margin-top:14%}
+  .case-mode button,.industry-picker button {font-size:.82rem;padding:.45rem .65rem}
+  .case-notes h3 {font-size:2rem}
+  #planner .plan-form {grid-template-columns:minmax(0,1fr)}
+  .sample-options {padding:1rem}
+}
+html:not(:lang(en)) .case-notes h3 {letter-spacing:normal;line-height:1.45}
