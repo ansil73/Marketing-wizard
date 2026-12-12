@@ -86,6 +86,14 @@ export function campaign(i, l, price) {
 }
 
 const completed = [
+  { name: 'LK Designers & Developers', image: 'lk-project', industry: 'interior',
+    category: ['Home design & construction', 'വീട് രൂപകൽപ്പനയും നിർമാണവും', 'घर का डिज़ाइन और निर्माण'],
+    url: 'https://ansil73.github.io/LK-Designers-and-Developers/',
+    description: [
+      'A website where Kerala homeowners can explore house plans, interiors and renovation options.',
+      'വീടിന്റെ പ്ലാനുകൾ, ഇന്റീരിയർ ഡിസൈനുകൾ, നവീകരണ സാധ്യതകൾ എന്നിവ പരിചയപ്പെടാൻ കേരളത്തിലെ വീട്ടുടമകൾക്കായി ഒരുക്കിയ വെബ്‌സൈറ്റ്.',
+      'केरल में घर बनाने या सँवारने वालों के लिए नक्शे, इंटीरियर डिज़ाइन और नवीनीकरण के विकल्प देखने की वेबसाइट।'
+    ] },
   { name: 'U Like Caterers & Events', image: 'ulike-project', industry: 'restaurants',
     category: ['Catering & events', 'കാറ്ററിങ് സേവനങ്ങൾ', 'कैटरिंग और आयोजन'], url: 'https://ansil73.github.io/web/',
     description: ['A catering and events website with menus to explore before an enquiry.', 'വിഭവങ്ങൾ കണ്ടറിഞ്ഞ് പരിപാടികൾക്കായി അന്വേഷിക്കാൻ ഒരു കാറ്ററിങ് വെബ്‌സൈറ്റ്.', 'खानपान और आयोजनों की वेबसाइट जहाँ मेन्यू देखकर पूछताछ कर सकते हैं।'] },
