@@ -43,10 +43,6 @@ export function contactWidget(i){
  const d=dict(i);
  return '<div class="mw-dock"><a class="mw-call" href="tel:+'+phones[0]+'">'+d.call+'</a><a class="mw-mobilecontact" href="/'+locales[i]+'/contact/">'+d.contact+'</a><button class="mw-chat" type="button" aria-haspopup="dialog" data-open-phone>'+chatIcon+'<span>WhatsApp</span></button></div><dialog class="mw-chooser" aria-labelledby="mw-choose-title"><div class="mw-dialoghead"><h2 id="mw-choose-title">'+d.choose+'</h2><button type="button" autofocus data-close-phone aria-label="'+d.close+'">×</button></div>'+phones.map(n=>'<a class="mw-choice" target="_blank" rel="noopener" href="'+wa(n,d.greeting)+'">'+chatIcon+' '+display(n)+'</a>').join('')+'</dialog>';
 }
-export function wordsHint(i){
- const hint=['Use words here. Numbers are removed automatically.','വാക്കുകൾ ഉപയോഗിക്കുക. അക്കങ്ങൾ സ്വയം നീക്കം ചെയ്യും.','शब्दों में लिखें। अंक अपने आप हट जाएँगे।'][i];
- return '<small id="words-hint" class="words-hint">'+hint+'</small>';
-}
 export function contactPage(i){
  const d=dict(i), w=JSON.stringify(dictionary), names=services.map((s,k)=>({id:s.id,names:s.name.map((name,index)=>name+(s.price?' · ₹'+s.price.toLocaleString('en-IN')+(k===2?dictionary.monthly[index]:''):''))}));
  const field=(label,input,wide=false)=>'<label class="'+(wide?'mw-wide':'')+'"><span>'+label+'</span>'+input+'</label>';
@@ -57,7 +53,7 @@ export function contactPage(i){
  field(d.phone+' ('+d.optional+')','<input type="tel" name="phone" autocomplete="tel" maxlength="40">')+
  field(d.language,'<select name="language">'+languageNames.map((n,k)=>'<option value="'+locales[k]+'" '+(k===i?'selected':'')+'>'+n+'</option>').join('')+'</select>')+
  field(d.service,'<select name="service"><option value="">'+d.undecided+'</option>'+names.map(s=>'<option value="'+escape(s.id)+'">'+escape(s.names[i])+'</option>').join('')+'</select>',true)+
- field(d.details,'<textarea required rows="3" name="details" maxlength="1400" data-words aria-describedby="words-hint"></textarea>'+wordsHint(i),true)+
+ field(d.details,'<textarea required rows="3" name="details" maxlength="1400" data-words></textarea>',true)+
  '<small class="mw-wide">'+['Leave out passwords, OTPs and payment details.','പാസ്‌വേഡ്, ഒടിപി, പണമിടപാട് വിവരങ്ങൾ എന്നിവ ചേർക്കരുത്.','पासवर्ड, ओटीपी और भुगतान विवरण साझा न करें।'][i]+'</small>'+
  field(d.recipient,'<select name="recipient">'+phones.map(n=>'<option value="'+n+'">'+display(n)+'</option>').join('')+'</select>',true)+
  '<button disabled type="submit" class="mw-primary mw-wide">'+d.prepare+'</button><span class="mw-error mw-wide" role="alert"></span></form><div class="mw-result" hidden><h3 tabindex="-1">'+d.preview+'</h3><textarea readonly rows="8" aria-label="'+d.preview+'"></textarea><div><a class="mw-primary mw-open" target="_blank" rel="noopener">'+d.send+'</a><button class="mw-copy" type="button">'+d.copy+'</button></div><p class="mw-status" role="status"></p></div></section></div>';

@@ -1,6 +1,5 @@
 import {services} from './content.mjs';
 import {ui} from './labels.mjs';
-import {wordsHint} from './contact.mjs';
 
 const copy={
   all:['All','എല്ലാം','सभी'], grow:['Grow','വളർച്ച','विकास'],brand:['Brand','ബ്രാൻഡിങ്','ब्रांड'],build:['Build','നിർമ്മാണം','निर्माण'],
@@ -23,13 +22,13 @@ export function serviceTabs(i){return `<div class="toolbar"><div class="pills" r
 export function workTools(i){return `<div class="toolbar"><div class="pills" aria-label="${tr('work',i)}">${buttons(['all','websites','restaurants','fashion','interior'],i,'filter')}</div><div class="pills">${buttons(['desktop','mobile'],i,'device')}</div></div>`}
 export function device(screen,img){return `<span class="hardware"><span class="screen">${screen}</span><span class="handset" aria-hidden="true"><img loading="lazy" alt="" width="160" height="270" src="/assets/${img}.webp"></span></span>`}
 export function carousel(i,l,price){return `<section class="spin section"><div class="section-head"><h2>${tr('spin',i)}</h2></div><div class="spin-window"><div class="spin-ring">${services.map((s,n)=>`<a class="spin-card" aria-current="${!n}" tabindex="${n?-1:0}" href="/${l}/pricing/#${s.id}" style="--pos:${n*360/services.length}deg"><span>${s.name[i]}</span><b>${price(s)}</b></a>`).join('')}</div></div><div class="spin-controls"><button data-spin="-1">${tr('prev',i)}</button><output aria-live="polite">01 / ${services.length}</output><button data-spin="1">${tr('next',i)}</button></div></section>`}
-export function processSteps(i){return `<section class="section process-box"><div class="section-head"><h2>${ui.how[i]}</h2><output>01 / 04</output></div><div class="steps-nav">${ui.steps.map((s,n)=>`<button data-step="${n}" aria-label="${s[i]}" ${n?'':'aria-current="step"'}>0${n+1}</button>`).join('')}</div><progress value="1" max="4" aria-label="${ui.how[i]}"></progress>${ui.steps.map((s,n)=>`<article class="process-row" id="step-${n}"><h3>0${n+1} · ${s[i]}</h3></article>`).join('')}</section>`}
+export function processSteps(i){return `<section class="section process-box"><div class="section-head"><h2>${ui.how[i]}</h2><output>01 / 04</output></div><div class="steps-nav">${ui.steps.map((s,n)=>`<button type="button" data-step="${n}" aria-controls="step-${n}" aria-label="0${n+1} · ${s[i]}"${n?'':' aria-current="step"'}>0${n+1}</button>`).join('')}</div><progress value="1" max="4" aria-label="${ui.how[i]}"></progress>${ui.steps.map((s,n)=>`<article class="process-row" id="step-${n}"${n?'':' aria-current="step"'}><h3>0${n+1} · ${s[i]}</h3></article>`).join('')}</section>`}
 export function comparison(i){return `<section class="section"><div class="section-head"><h2>${tr('sample',i)}</h2></div><div class="before-demo"><div class="sample before"><strong>Kasavu House</strong><span>${tr('collection',i)}</span></div><div class="sample after"><strong>Kasavu House</strong></div></div><label class="range-label">${tr('before',i)} <input type="range" min="0" max="100" value="48" aria-label="${tr('slider',i)}"> ${tr('after',i)}</label></section>`}
 export function industryTiles(i,l){return `<section class="section"><div class="section-head"><h2>${tr('industries',i)}</h2></div><div class="industry-grid">${[['restaurants','restaurant'],['fashion','boutique'],['interior','studio']].map(([k,img])=>`<a href="/${l}/work/?industry=${k}"><img loading="lazy" width="384" height="192" alt="" src="/assets/${img}.webp"><b>${tr(k,i)}</b></a>`).join('')}</div></section>`}
 export function planner(i){return `<section class="section" id="planner"><div class="section-head"><h2>${tr('plan',i)}</h2></div><form class="plan-form">
  <output class="brief-progress" aria-live="polite"></output>${[
  [tr('service',i),'<select name="service">'+services.map(s=>'<option data-id="'+s.id+'">'+s.name[i]+'</option>').join('')+'</select>'],
- [tr('type',i),'<input name="business" required maxlength="120" data-words aria-describedby="words-hint">'+wordsHint(i)],
+ [tr('type',i),'<input name="business" required maxlength="120" data-words>'],
  [tr('budget',i),'<select name="budget">'+[tr('undecided',i),'≤ ₹10,000','₹10,001 – ₹25,000','> ₹25,000'].map(s=>'<option>'+s+'</option>').join('')+'</select>'],
  [tr('language',i),'<select name="language">'+['English','മലയാളം','हिन्दी'].map((s,n)=>'<option '+(n===i?'selected':'')+'>'+s+'</option>').join('')+'</select>']
  ].map(([text,field])=>`<label><span>${text}</span>${field}</label>`).join('')}<div class="brief-actions">

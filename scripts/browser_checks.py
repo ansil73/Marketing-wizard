@@ -52,6 +52,8 @@ def check_motion(page, origin):
 
 
 def check_input(page, field, text):
+    assert field.get_attribute("aria-describedby") != "words-hint"
+    assert page.locator(".words-hint").count() == 0
     field.fill(DIGITS)
     assert field.input_value() == ""
     # Use a whole word boundary, including the vowel sign in Devanagari.
@@ -70,6 +72,36 @@ def check_input(page, field, text):
     assert field.input_value() == text + DIGITS
     field.evaluate("el => el.dispatchEvent(new CompositionEvent('compositionend', {bubbles:true}))")
     assert field.input_value() == text
+
+
+def check_steps(page):
+    box = page.locator(".process-box")
+    buttons = box.locator("[data-step]")
+    rows = box.locator(".process-row")
+
+    def check_active(index):
+        active = box.locator('.process-row[aria-current="step"]')
+        selected = box.locator('button[aria-current="step"]')
+        assert active.count() == selected.count() == 1
+        assert selected.get_attribute("aria-controls") == active.get_attribute("id") == f"step-{index}"
+        assert box.locator("output").inner_text() == f"0{index+1} / 04"
+        assert box.locator("progress").get_attribute("value") == str(index+1)
+        assert active.locator("h3").evaluate("el => getComputedStyle(el).color") != (
+            rows.nth((index+1) % 4).locator("h3").evaluate("el => getComputedStyle(el).color")
+        )
+
+    assert rows.count() == buttons.count() == 4
+    check_active(0)
+    box.evaluate("el => el.scrollIntoView({block:'center',behavior:'instant'})")
+    for index in (0, 1, 2, 3, 0):
+        buttons.nth(index).click()
+        check_active(index)
+    buttons.nth(1).press("Enter")
+    check_active(1)
+    for index in (3, 2, 1, 0):
+        rows.nth(index).evaluate("el => el.scrollIntoView({block:'center',behavior:'instant'})")
+        page.wait_for_selector(f'#step-{index}[aria-current="step"]')
+        check_active(index)
 
 
 def check_forms(page, root, text):
@@ -127,6 +159,8 @@ def check_routes(page, root):
         page.evaluate("document.fonts.ready")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), response.url
         assert page.locator("main h1").count() == 1, response.url
+        if path == "":
+            check_steps(page)
         if path == "services/":
             page.locator("[role=tab][aria-selected=true]").press("ArrowRight")
             assert page.locator("[role=tabpanel]:visible").count() == 1
