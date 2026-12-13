@@ -39,7 +39,7 @@ html,body{overflow-x:clip}
 @media (max-width:600px) {.project-grid,.plan-grid:not(.detailed){grid-template-columns:1fr}.seal-stage{min-height:210px}.seal-orbit{width:190px}.project-card + .project-card{margin-top:10px}}
 @view-transition {navigation:auto}
 @media (prefers-reduced-motion:no-preference) {
-  .seal.arriving {animation:seal-arrival 1.15s cubic-bezier(.22,.7,.2,1) both}
+  .seal.arriving img {animation:seal-arrival 1.15s cubic-bezier(.22,.7,.2,1) backwards}
   .seal.arriving::after {animation:seal-glint 1s .18s both}
   ::view-transition-old(root){animation:page-out .14s ease-out both}
   ::view-transition-new(root){animation:page-in .22s ease-out both}

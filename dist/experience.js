@@ -15,17 +15,33 @@ const enhanceImages=()=>{
 enhanceImages();
 const hero=one('.seal-stage');
 if(hero){
-  const observer=new IntersectionObserver(async ([entry])=>{
-    hero.classList.toggle('awake',entry.isIntersecting && !document.hidden);
-    if(modest || !entry.isIntersecting)return;
-    observer.disconnect();
+  // Keep CSS motion independent of the optional canvas and pointer enhancements.
+  let visible = !('IntersectionObserver' in window);
+  let requested = false;
+  let setActive;
+  function syncHero(){
+    const awake = visible && !document.hidden && !reduce.matches;
+    hero.classList.toggle('awake',awake);
+    setActive?.(awake);
+    if(awake && !requested){
+      requested = true;
+      loadEmblem();
+    }
+  }
+  async function loadEmblem(){
     const {mountEmblem}=await import('./emblem.js');
-    mountEmblem(hero);
-  });observer.observe(hero);
-  if(modest)document.addEventListener('visibilitychange',()=>{
-    if(document.hidden)hero.classList.remove('awake');
-    else {observer.unobserve(hero);observer.observe(hero)}
-  });
+    setActive = mountEmblem(hero,modest);
+    syncHero();
+  }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(([entry])=>{
+      visible=entry.isIntersecting;
+      syncHero();
+    }).observe(hero);
+  }
+  document.addEventListener('visibilitychange',syncHero);
+  reduce.addEventListener('change',syncHero);
+  syncHero();
 }
 function selectTab(tab,focus=false){
   all('[role=tab]',tab.parentElement).forEach(b=>{

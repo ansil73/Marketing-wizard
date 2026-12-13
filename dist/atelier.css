@@ -61,17 +61,21 @@ body{padding-bottom:68px}.mw-dock{position:fixed;inset:auto 0 0;display:flex;ali
 .instrument .seal{width:clamp(112px,15vw,223px);transform:translateZ(28px);filter:drop-shadow(0 20px 12px #0007)}.seal img{position:relative;z-index:1}
 .dust{position:absolute;inset:12%;pointer-events:none}.dust i{position:absolute;left:var(--x);top:var(--y);width:3px;height:3px;border-radius:50%;background:#f3db9b;box-shadow:0 0 8px #e7c784}
 @media(prefers-reduced-motion:no-preference){.awake .dust i{animation:glimmer 4s var(--delay) ease-in-out infinite alternate}.instrument{transition:transform .2s ease-out}}
-/* Independent rotation keeps the emblem moving while pointer or sensor input steers it. */
+/* Give the entrance (img), idle motion (seal) and pointer tilt (instrument)
+   separate transforms so that one animation cannot overwrite the others. */
 @media (prefers-reduced-motion: no-preference) {
-  .seal-stage .instrument {
-    animation: emblem-float 3.5s ease-in-out infinite alternate;
-    animation-play-state: paused;
-  }
-  .seal-stage.awake .instrument {animation-play-state: running}
+  .instrument .seal {animation: emblem-float 2.9s ease-in-out infinite alternate}
+  :root:not(.economy) .instrument .arc.a {animation: orbit-rock 4.2s ease-in-out infinite alternate}
+  .seal-stage:not(.awake) .instrument .seal,
+  :root:not(.economy) .seal-stage:not(.awake) .instrument .arc.a {animation-play-state: paused}
 }
 @keyframes emblem-float {
-  from {rotate: 1 1 .12 -18deg; translate: 0 2px}
-  to {rotate: 1 1 .12 18deg; translate: 0 -4px}
+  from {transform: translate3d(-4px,10px,28px) rotateY(-22deg) rotateX(6deg) rotateZ(-2deg)}
+  to   {transform: translate3d(4px,-10px,28px) rotateY(22deg) rotateX(-6deg) rotateZ(2deg)}
+}
+@keyframes orbit-rock {
+  from {transform: rotateZ(-31deg) rotateX(61deg)}
+  to   {transform: rotateZ(-11deg) rotateX(67deg)}
 }
 @keyframes glimmer{to{opacity:.25;translate:0 -5px}}
 .industry-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.industry-grid a{position:relative;overflow:hidden;border-radius:10px;display:grid;background:#151516}
@@ -111,7 +115,7 @@ body{font-family:AtelierBody,MWMalayalam,MWHindi,sans-serif}
 }
 @keyframes industry-depth{from{transform:translateY(-3%) scale(1.09)}to{transform:translateY(3%) scale(1.09)}}
 @keyframes panel-in{from{opacity:.7;translate:0 4px}}
-.economy .seal,.economy .dust i{animation:none!important}
+.economy .dust i{animation:none!important}
 
 /* Give the existing emblem a continuous backdrop across the opening spread. */
 .campaign::before {

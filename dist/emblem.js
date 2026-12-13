@@ -1,8 +1,10 @@
-export function mountEmblem(stage) {
+export function mountEmblem(stage, modest = false) {
+  const surface = stage.closest('.deck-art') || stage;
   const halo = stage.querySelector('.halo');
-  if (halo) new ResizeObserver(() => drawHalo(halo)).observe(halo);
-  const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  let active=false, visible=false, pending=0, x=0, y=0;
+  if (halo && !modest && 'ResizeObserver' in window) {
+    new ResizeObserver(() => drawHalo(halo)).observe(halo);
+  }
+  let active=false, pending=0, x=0, y=0;
   function paint(){
     pending=0;
     stage.style.setProperty('--turn',x+'deg');
@@ -13,26 +15,27 @@ export function mountEmblem(stage) {
     x=Math.max(-12,Math.min(12,horizontal)); y=Math.max(-9,Math.min(9,vertical));
     if(!pending)pending=requestAnimationFrame(paint);
   }
-  stage.addEventListener('pointermove',e=>{
-    const box=stage.getBoundingClientRect();
+  surface.addEventListener('pointermove',e=>{
+    if(!active)return;
+    const box=surface.getBoundingClientRect();
     move(24*((e.clientX-box.left)/box.width-.5),18*(.5-(e.clientY-box.top)/box.height));
   });
-  stage.addEventListener('pointerleave',()=>move(0,0));
+  for(const event of ['pointerleave','pointercancel','pointerup']){
+    surface.addEventListener(event,()=>move(0,0));
+  }
   function orientation(event){
     if(Number.isFinite(event.gamma) && Number.isFinite(event.beta)) {
       move(event.gamma*.45,(event.beta-40)*.25);
     }
   }
   const touchDevice=matchMedia('(pointer: coarse)');
-  function sync(){
-    active=visible && !document.hidden && !motion.matches;
-    stage.classList.toggle('awake',active);
+  return function setActive(awake){
+    if(active===awake)return;
+    active=awake;
     window.removeEventListener('deviceorientation',orientation);
     if(active && touchDevice.matches && window.DeviceOrientationEvent)window.addEventListener('deviceorientation',orientation);
     if(!active){cancelAnimationFrame(pending);x=y=0;paint()}
-  }
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(stage);
-  motion.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);
+  };
 }
 
 // Paint the orbital dust once per size. CSS moves the layer with the emblem.
