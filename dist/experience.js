@@ -116,10 +116,47 @@ const range=one('.range-label input');if(range)range.oninput=()=>one('.before-de
 const process=one('.process-box');
 if(process){
   const rows=all('.process-row',process),nav=all('[data-step]',process);
-  function step(i){one('output',process).textContent='0'+(i+1)+' / 04';one('progress',process).value=i+1;nav.forEach((b,n)=>b.setAttribute('aria-current',n===i?'step':'false'))}
-  let clicked=false;
-  nav.forEach((b,i)=>b.onclick=()=>{clicked=true;rows[i].scrollIntoView({block:'center'});step(i);requestAnimationFrame(()=>requestAnimationFrame(()=>clicked=false))});
-  const io=new IntersectionObserver(entries=>{if(clicked)return;const entry=entries.filter(e=>e.isIntersecting).at(-1);if(entry)step(rows.indexOf(entry.target))},{rootMargin:'-35% 0px -45%'});rows.forEach(r=>io.observe(r));
+  const counter=one('output',process),progress=one('progress',process);
+  function selectStep(index){
+    if(progress.value===index+1)return;
+    counter.textContent='0'+(index+1)+' / 04';
+    progress.value=index+1;
+    nav.forEach((button,n)=>{
+      for(const item of [button,rows[n]]){
+        if(n===index)item.setAttribute('aria-current','step');
+        else item.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  // Keep an explicit choice until scrolling brings another row to the midpoint.
+  function scrollMidpoint(){
+    // The bottom action bar reserves part of the mobile scroll area.
+    const style=getComputedStyle(document.documentElement);
+    const bottom=parseFloat(style.scrollPaddingBottom)||0;
+    return (window.innerHeight-bottom)/2;
+  }
+  let middle=scrollMidpoint();
+  window.addEventListener('resize',()=>{middle=scrollMidpoint()});
+  function centeredRow(){
+    const index=rows.findIndex(row=>row.getBoundingClientRect().bottom>middle);
+    return index<0 ? rows.length-1 : index;
+  }
+  let previous=centeredRow();
+  selectStep(previous);
+  nav.forEach((button,index)=>button.addEventListener('click',()=>{
+    selectStep(index);
+    const rect=rows[index].getBoundingClientRect();
+    if(rect.top<88 || rect.bottom>window.innerHeight-72){
+      rows[index].scrollIntoView({block:'nearest',behavior:'instant'});
+    }
+    previous=centeredRow();
+  }));
+  window.addEventListener('scroll',()=>{
+    const index=centeredRow();
+    if(previous!==index)selectStep(index);
+    previous=index;
+  },{passive:true});
 }
 if(!reduce.matches && !modest){
   const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ready');io.unobserve(e.target)}}));all('.section').forEach(s=>{s.classList.add('reveal');io.observe(s)});

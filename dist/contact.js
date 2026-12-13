@@ -39,7 +39,11 @@
       business.setCustomValidity('');
       if(/\p{L}/u.test(business.value))return business.reportValidity();
       step(0,false);
-      business.setCustomValidity(planner.querySelector('.words-hint').textContent);
+      business.setCustomValidity([
+        'Please enter your business type.',
+        'ബിസിനസിന്റെ തരം നൽകൂ.',
+        'कृपया अपने व्यवसाय का प्रकार दर्ज करें।'
+      ][langIndex()]);
       business.reportValidity();
       return false;
     }

@@ -13,7 +13,7 @@
 .toolbar,.pills,.spin-controls,.steps-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .toolbar{justify-content:space-between;margin:1.2rem 0 2rem}.pills button,.action-switch,.spin-controls button,.steps-nav button{
  background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:.55rem 1rem;border-radius:99px;font:inherit;cursor:pointer}
-.pills button[aria-selected=true],.pills button[aria-pressed=true],.action-switch[aria-pressed=true],.steps-nav button[aria-current=step]{background:var(--ink);color:var(--paper)}
+.pills button[aria-selected=true],.pills button[aria-pressed=true],.action-switch[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .plan-grid,.plan-grid:not(.detailed),.plan-grid.detailed{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1rem;border:0;background:none;overflow:visible}
 .plan-grid .plan,.plan-grid:not(.detailed) .plan{position:relative;isolation:isolate;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.5vw,34px);box-shadow:0 10px 24px #17120808}
 .plan h3{font-size:clamp(19px,1.6vw,27px)}.plan-price{color:var(--accent)}
@@ -34,7 +34,18 @@
 .sample.after{color:#fff5d5;background:linear-gradient(90deg,#291220ee,#29122088),url(assets/boutique.webp) center/cover;clip-path:inset(0 0 0 var(--cut));font:italic clamp(28px,4.5vw,70px)/1.12 var(--display)}
 .sample.after strong{justify-self:end;max-width:48%}.before-demo::after{content:'';position:absolute;inset:0 auto 0 var(--cut);width:3px;background:#f4cb74}
 .range-label{display:flex;align-items:center;gap:12px;margin:1rem 0}.range-label input{flex:1;accent-color:var(--accent)}
-.steps-nav{margin-bottom:1rem}.process-box{margin-top:1.5rem}.process-box progress{width:100%;height:.5rem;accent-color:var(--accent)}.process-row{scroll-margin-top:120px;padding:1.2rem 0;border-bottom:1px solid var(--line)}.process-row h3{margin:0}
+.process-box{margin-top:1.5rem}
+.process-box output{color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.steps-nav{margin-bottom:1rem}
+.steps-nav button[aria-current=step]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.process-box progress{display:block;width:100%;height:.5rem;margin-bottom:.55rem;accent-color:var(--accent)}
+.process-row{position:relative;padding:1.2rem 1rem;border-bottom:1px solid var(--line);scroll-margin-block:6rem}
+.process-row h3{margin:0;overflow-wrap:anywhere}
+.process-row[aria-current=step]{color:var(--accent);background:linear-gradient(100deg,#d3a74a1c,transparent 85%)}
+.process-row[aria-current=step]::before{content:'';position:absolute;inset:22% auto 22% 0;width:3px;border-radius:3px;background:currentColor}
+@media(prefers-reduced-motion:no-preference){
+  .process-row,.steps-nav button{transition:color .2s,background-color .2s,border-color .2s}
+}
 .plan-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,56px)}
 .plan-form label{display:grid;align-content:start;gap:.35rem}.plan-form :is(select,input){min-width:0;width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:.65rem;border-radius:6px}.plan-form button{justify-self:start}
 .spin{overflow:hidden;perspective:900px;padding:18px 0}.spin-window{position:relative;aspect-ratio:3.1;min-height:180px;touch-action:pan-y;user-select:none}
