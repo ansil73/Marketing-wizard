@@ -1,5 +1,7 @@
 export function mountEmblem(stage, modest = false) {
-  const surface = stage.closest('.deck-art') || stage;
+  const art = stage.closest('.deck-art') || stage;
+  const surface = art.closest('.studio-deck') || art;
+  const wide = matchMedia('(min-width: 721px)');
   const halo = stage.querySelector('.halo');
   if (halo && !modest && 'ResizeObserver' in window) {
     new ResizeObserver(() => drawHalo(halo)).observe(halo);
@@ -17,7 +19,10 @@ export function mountEmblem(stage, modest = false) {
   }
   surface.addEventListener('pointermove',e=>{
     if(!active)return;
-    const box=surface.getBoundingClientRect();
+    // A laptop trackpad can steer the emblem from either side of the hero.
+    const area = wide.matches && e.pointerType === 'mouse' ? surface : art;
+    if (!area.contains(e.target)) return;
+    const box=area.getBoundingClientRect();
     move(24*((e.clientX-box.left)/box.width-.5),18*(.5-(e.clientY-box.top)/box.height));
   });
   for(const event of ['pointerleave','pointercancel','pointerup']){

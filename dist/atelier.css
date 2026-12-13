@@ -76,9 +76,25 @@ body{padding-bottom:68px}.mw-dock{position:fixed;inset:auto 0 0;display:flex;ali
    separate transforms so that one animation cannot overwrite the others. */
 @media (prefers-reduced-motion: no-preference) {
   .instrument .seal {animation: emblem-float 2.9s ease-in-out infinite alternate}
+  /* Stagger the two axes by a quarter turn so the larger mark keeps
+     moving as it changes direction, even with the pointer parked. */
+  @media (min-width: 721px) {
+    .instrument .seal {
+      animation: emblem-sway 2.8s -1.4s ease-in-out infinite alternate,
+                 emblem-rise 2.8s ease-in-out infinite alternate;
+    }
+  }
   :root:not(.economy) .instrument .arc.a {animation: orbit-rock 4.2s ease-in-out infinite alternate}
-  .seal-stage:not(.awake) .instrument .seal,
-  :root:not(.economy) .seal-stage:not(.awake) .instrument .arc.a {animation-play-state: paused}
+  .seal-stage[data-paused] .instrument .seal,
+  :root:not(.economy) .seal-stage[data-paused] .instrument .arc.a {animation-play-state: paused}
+}
+@keyframes emblem-sway {
+  from {transform: translate3d(-6%,0,28px) rotateY(24deg) rotateX(-6deg) rotateZ(-2deg)}
+  to   {transform: translate3d(6%,0,28px) rotateY(-24deg) rotateX(6deg) rotateZ(2deg)}
+}
+@keyframes emblem-rise {
+  from {translate: 0 -7%}
+  to   {translate: 0 7%}
 }
 @keyframes emblem-float {
   from {transform: translate3d(-4px,10px,28px) rotateY(-22deg) rotateX(6deg) rotateZ(-2deg)}

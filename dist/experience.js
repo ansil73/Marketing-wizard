@@ -21,6 +21,8 @@ if(hero){
   let setActive;
   function syncHero(){
     const awake = visible && !document.hidden && !reduce.matches;
+    // Keep the CSS loop usable even if this optional module never loads.
+    hero.toggleAttribute('data-paused', !awake);
     hero.classList.toggle('awake',awake);
     setActive?.(awake);
     if(awake && !requested){
