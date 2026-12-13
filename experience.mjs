@@ -1,5 +1,6 @@
 import {services} from './content.mjs';
 import {ui} from './labels.mjs';
+import {wordsHint} from './contact.mjs';
 
 const copy={
   all:['All','എല്ലാം','सभी'], grow:['Grow','വളർച്ച','विकास'],brand:['Brand','ബ്രാൻഡിങ്','ब्रांड'],build:['Build','നിർമ്മാണം','निर्माण'],
@@ -28,7 +29,7 @@ export function industryTiles(i,l){return `<section class="section"><div class="
 export function planner(i){return `<section class="section" id="planner"><div class="section-head"><h2>${tr('plan',i)}</h2></div><form class="plan-form">
  <output class="brief-progress" aria-live="polite"></output>${[
  [tr('service',i),'<select name="service">'+services.map(s=>'<option data-id="'+s.id+'">'+s.name[i]+'</option>').join('')+'</select>'],
- [tr('type',i),'<input name="business" required maxlength="120">'],
+ [tr('type',i),'<input name="business" required maxlength="120" data-words aria-describedby="words-hint">'+wordsHint(i)],
  [tr('budget',i),'<select name="budget">'+[tr('undecided',i),'≤ ₹10,000','₹10,001 – ₹25,000','> ₹25,000'].map(s=>'<option>'+s+'</option>').join('')+'</select>'],
  [tr('language',i),'<select name="language">'+['English','മലയാളം','हिन्दी'].map((s,n)=>'<option '+(n===i?'selected':'')+'>'+s+'</option>').join('')+'</select>']
  ].map(([text,field])=>`<label><span>${text}</span>${field}</label>`).join('')}<div class="brief-actions">

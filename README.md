@@ -25,15 +25,29 @@ See CONTENT.md for editing instructions.
 
 ## Design and content
 
-The build generates English, Malayalam and Hindi HTML from shared service records and translated labels. Edit packages, terms and FAQ in `content.mjs`, navigation in `labels.mjs`, and phone/email details in `contact.mjs`. The homepage and completed projects use `studio.mjs`. The numbered Websites, Branding and Social media slides use `dist/studio-slides.css` and `dist/studio-slides.js`. They support touch, keyboard and reduced motion. Prices come from the same service records as the Packages page. The three illustrative project dialogs use `showcase.mjs`. Localized interactive components live in `experience.mjs`. Source changes to the browser CSS, JavaScript and assets go directly in `dist/`. Rebuild and commit the generated pages along with the source.
+The build generates English, Malayalam and Hindi HTML from shared service records and translated labels. Edit packages, terms and FAQ in `content.mjs`, navigation in `labels.mjs`, and phone/email details in `contact.mjs`. The homepage and completed projects use `studio.mjs`. The numbered Websites, Meta Ads and Branding slides use `dist/studio-slides.css` and `dist/studio-slides.js`. They support touch, keyboard and reduced motion. Prices come from the same service records as the Packages page. The three illustrative project dialogs use `showcase.mjs`. Localized interactive components live in `experience.mjs`. Source changes to the browser CSS, JavaScript and assets go directly in `dist/`. Rebuild and commit the generated pages along with the source.
 
-The emblem uses a self-hosted WebP image and CSS perspective. The emblem starts floating when the scene enters view. Pointer input and available motion sensors can steer it. Automatic animation works independently of sensor access and pauses off screen. Reduced-motion mode shows the still emblem. On lower-power devices, only the lightweight floating motion runs. The completed project cards follow the hero. Design studies are labeled independently. The fonts and their licenses are in `dist/assets/`.
+The emblem uses a self-hosted WebP image and CSS perspective. The emblem starts floating when the scene enters view. Pointer input and available motion sensors can steer it. Automatic animation works independently of sensor access and pauses off screen. Reduced-motion mode shows the still emblem. Lower-power devices retain the float and pointer interaction while skipping the animated halo and extra particles. The completed project cards follow the hero. Design studies are labeled independently. The fonts and their licenses are in `dist/assets/`.
 
 ## Domain and publishing
 
 The production canonical origin is `https://marketingwizards.in`. Navigation and asset references in the generated pages are relative to each page, so they work from a repository subpath as well. The Pages workflow sets the fallback path for the global 404 page. The domain declaration lives in `dist/CNAME`, the published folder. The header uses the real emblem alongside a live-text plural wordmark. A standalone mark is available in `brand/wordmark.svg`. The original identity board, including its former spelling, is preserved outside the published site in `archive-old/original-identity-board.png`.
 
 After preview approval, merge the feature branch into main to run the GitHub Pages build. In repository Settings → Pages, set the custom domain to `marketingwizards.in` only after obtaining control of that exact domain. Follow GitHub’s Pages DNS instructions at your registrar, verify DNS, and enable HTTPS. The CNAME file by itself does not configure a custom domain on a GitHub Actions deployment. A separately registered domain containing “kerala” would require different DNS, CNAME and canonical settings.
+
+## Browser checks
+
+The planner and contact form share validation in `dist/contact.js`. The Business type and What does your business need? fields strip Unicode numbers after typing, pasting or completing an input composition. They need at least one letter. The optional business name, phone number and budget are separate fields.
+
+After building, run the optional browser tests in a Python environment with Playwright installed.
+
+```sh
+python3 -m pip install playwright
+python3 -m playwright install chromium
+python3 scripts/browser_checks.py
+```
+
+Set `MW_CHROMIUM` to use an existing Chromium executable. The test starts a temporary local server, checks all three languages, exercises the desktop logo and inspects the WhatsApp URLs without messaging anyone.
 
 ## Review the redesign
 

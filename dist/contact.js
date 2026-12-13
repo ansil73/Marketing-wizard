@@ -1,5 +1,80 @@
 (() => {
   const langIndex=()=>Math.max(0,['en','ml','hi'].indexOf(document.documentElement.lang.split('-')[0]));
+  // Clean only the two prose fields. Keep names, phone numbers and budgets intact.
+  function cleanWords(field){
+    const value=field.value;
+    const strip=text=>text.replace(/\p{N}/gu,'');
+    const cleaned=strip(value);
+    if(cleaned===value)return;
+    const start=strip(value.slice(0,field.selectionStart)).length;
+    const end=strip(value.slice(0,field.selectionEnd)).length;
+    field.value=cleaned;
+    field.setSelectionRange(start,end);
+  }
+  for(const type of ['input','change','compositionend']){
+    document.addEventListener(type,event=>{
+      if(event.isComposing || !event.target.matches('[data-words]'))return;
+      cleanWords(event.target);
+      event.target.setCustomValidity('');
+    });
+  }
+
+  function setupPlanner(planner){
+    const fields=[...planner.querySelectorAll('label')];
+    const {business,service}=planner.elements;
+    const next=planner.querySelector('[data-next]');
+    const back=planner.querySelector('[data-back]');
+    const finish=planner.querySelector('[type=submit]');
+    function step(index,focus=true){
+      fields.forEach((field,n)=>field.hidden=Math.floor(n/2)!==index);
+      back.hidden=index===0;
+      next.hidden=index===1;
+      finish.hidden=index===0;
+      planner.querySelector('output').textContent='0'+(index+1)+' / 02';
+      if(focus)fields[index*2].querySelector('select').focus();
+    }
+    function validBusiness(){
+      cleanWords(business);
+      business.value=business.value.trim();
+      business.setCustomValidity('');
+      if(/\p{L}/u.test(business.value))return business.reportValidity();
+      step(0,false);
+      business.setCustomValidity(planner.querySelector('.words-hint').textContent);
+      business.reportValidity();
+      return false;
+    }
+    step(0,false);
+    finish.disabled=false;
+    next.onclick=()=>{if(validBusiness())step(1)};
+    back.onclick=()=>step(0);
+    for(const link of document.querySelectorAll('a[href="#planner"]')){
+      link.addEventListener('click',()=>{
+        const id=link.dataset.service || document.querySelector('.deck-choice[aria-pressed=true]').dataset.service;
+        service.querySelector('[data-id="'+id+'"]').selected=true;
+        if(link.dataset.brief)business.value=link.dataset.brief;
+        business.setCustomValidity('');
+        step(0,false);
+      });
+    }
+    const dialog=document.querySelector('.mw-chooser');
+    const choices=[...dialog.querySelectorAll('.mw-choice')].map(a=>[a,a.href]);
+    planner.addEventListener('submit',event=>{
+      event.preventDefault();
+      if(!validBusiness())return;
+      if(!next.hidden){step(1);return}
+      const lines=fields.map(label=>label.querySelector('span').textContent+': '+label.querySelector('input,select').value);
+      for(const [a,original] of choices){
+        const url=new URL(original);
+        url.searchParams.set('text',url.searchParams.get('text')+'\n'+lines.join('\n'));
+        a.href=url.href;
+      }
+      dialog.showModal();
+    });
+    dialog.addEventListener('close',()=>{for(const [a,original] of choices)a.href=original});
+  }
+  const planner=document.querySelector('.plan-form');
+  if(planner)setupPlanner(planner);
+
   function selectService(){
     const select=document.querySelector('#mw-enquiry [name="service"]');
     const requested=new URLSearchParams(location.search).get('service');
@@ -29,8 +104,10 @@
     const words=JSON.parse(form.dataset.strings);
     const fields=form.elements;
     const err=form.querySelector('.mw-error');
+    form.nextElementSibling.hidden=true;
+    cleanWords(fields.details);
     for(const input of form.querySelectorAll('[required]')){
-      if(!input.value.trim()){
+      if(!input.value.trim() || (input===fields.details && !/\p{L}/u.test(input.value))){
         input.setAttribute('aria-invalid','true');
         err.textContent=input.labels[0].querySelector('span').textContent+' · '+words.error[langIndex()];
         input.focus();return;

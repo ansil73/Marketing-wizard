@@ -36,7 +36,7 @@
 .range-label{display:flex;align-items:center;gap:12px;margin:1rem 0}.range-label input{flex:1;accent-color:var(--accent)}
 .steps-nav{margin-bottom:1rem}.process-box{margin-top:1.5rem}.process-box progress{width:100%;height:.5rem;accent-color:var(--accent)}.process-row{scroll-margin-top:120px;padding:1.2rem 0;border-bottom:1px solid var(--line)}.process-row h3{margin:0}
 .plan-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,56px)}
-.plan-form label{display:grid;gap:.35rem}.plan-form :is(select,input){min-width:0;width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:.65rem;border-radius:6px}.plan-form button{justify-self:start}
+.plan-form label{display:grid;align-content:start;gap:.35rem}.plan-form :is(select,input){min-width:0;width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:.65rem;border-radius:6px}.plan-form button{justify-self:start}
 .spin{overflow:hidden;perspective:900px;padding:18px 0}.spin-window{position:relative;aspect-ratio:3.1;min-height:180px;touch-action:pan-y;user-select:none}
 .spin-ring{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(calc(-1 * var(--radius,540px))) rotateY(var(--angle,0deg))}
 .spin-card{position:absolute;inset:6% 0;margin:auto;width:clamp(150px,29%,285px);height:84%;transform:rotateY(var(--pos)) translateZ(var(--radius,540px));backface-visibility:hidden;display:grid;align-content:center;gap:.6rem;border:1px solid #cfad6f;border-radius:16px;padding:1.2rem;background:linear-gradient(135deg,#26312b,#141719);color:#ffedc7;text-align:center;font:500 clamp(17px,1.6vw,26px)/1.3 var(--display);box-shadow:0 7px 20px #0002;cursor:pointer}.spin-card b{color:#f1ca78;font:inherit}
@@ -61,17 +61,21 @@ body{padding-bottom:68px}.mw-dock{position:fixed;inset:auto 0 0;display:flex;ali
 .instrument .seal{width:clamp(112px,15vw,223px);transform:translateZ(28px);filter:drop-shadow(0 20px 12px #0007)}.seal img{position:relative;z-index:1}
 .dust{position:absolute;inset:12%;pointer-events:none}.dust i{position:absolute;left:var(--x);top:var(--y);width:3px;height:3px;border-radius:50%;background:#f3db9b;box-shadow:0 0 8px #e7c784}
 @media(prefers-reduced-motion:no-preference){.awake .dust i{animation:glimmer 4s var(--delay) ease-in-out infinite alternate}.instrument{transition:transform .2s ease-out}}
-/* Independent rotation keeps the emblem moving while pointer or sensor input steers it. */
+/* Give the entrance (img), idle motion (seal) and pointer tilt (instrument)
+   separate transforms so that one animation cannot overwrite the others. */
 @media (prefers-reduced-motion: no-preference) {
-  .seal-stage .instrument {
-    animation: emblem-float 3.5s ease-in-out infinite alternate;
-    animation-play-state: paused;
-  }
-  .seal-stage.awake .instrument {animation-play-state: running}
+  .instrument .seal {animation: emblem-float 2.9s ease-in-out infinite alternate}
+  :root:not(.economy) .instrument .arc.a {animation: orbit-rock 4.2s ease-in-out infinite alternate}
+  .seal-stage:not(.awake) .instrument .seal,
+  :root:not(.economy) .seal-stage:not(.awake) .instrument .arc.a {animation-play-state: paused}
 }
 @keyframes emblem-float {
-  from {rotate: 1 1 .12 -18deg; translate: 0 2px}
-  to {rotate: 1 1 .12 18deg; translate: 0 -4px}
+  from {transform: translate3d(-4px,10px,28px) rotateY(-22deg) rotateX(6deg) rotateZ(-2deg)}
+  to   {transform: translate3d(4px,-10px,28px) rotateY(22deg) rotateX(-6deg) rotateZ(2deg)}
+}
+@keyframes orbit-rock {
+  from {transform: rotateZ(-31deg) rotateX(61deg)}
+  to   {transform: rotateZ(-11deg) rotateX(67deg)}
 }
 @keyframes glimmer{to{opacity:.25;translate:0 -5px}}
 .industry-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.industry-grid a{position:relative;overflow:hidden;border-radius:10px;display:grid;background:#151516}
@@ -79,6 +83,10 @@ body{padding-bottom:68px}.mw-dock{position:fixed;inset:auto 0 0;display:flex;ali
 .more-menu>div{width:18rem;display:grid;grid-template-columns:1fr 1fr}
 .pills button{font-size:.92rem}.pills button:focus-visible,.action-switch:focus-visible{outline-offset:1px}
 @media(max-width:1150px){.top .desktop{display:none}.top .mobile{display:block}}
+@media(max-width:1280px){
+  html:lang(ml) .top .desktop{display:none}
+  html:lang(ml) .top .mobile{display:block}
+}
 @media(max-width:620px){.industry-grid{grid-template-columns:1fr}.industry-grid img{height:115px}.tools>.btn{display:none}.spin-card{width:48%}.studio-location{font-size:.72rem}}
 @font-face{font-family:AtelierDisplay;src:url(assets/display.woff2) format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:AtelierBody;src:url(assets/body.woff2) format('woff2');font-weight:100 900;font-display:swap}
@@ -96,6 +104,10 @@ body{font-family:AtelierBody,MWMalayalam,MWHindi,sans-serif}
 .campaign-actions .btn{transition:translate .17s;translate:var(--mx,0) var(--my,0)}
 }
 .spin-card:focus-visible{outline-offset:-5px}
+.spin-card :is(span,b){min-width:0;overflow-wrap:anywhere}
+html:lang(ml) .spin-window{min-height:230px}
+html:lang(ml) .spin-card{font-size:clamp(1rem,1.42vw,1.35rem);padding:.75rem;line-height:1.5}
+@media(max-width:760px){.spin-card{padding:.75rem}}
 @media(max-width:720px){.mw-call{order:0}.mw-chat{order:1}.mw-mobilecontact{order:2}.desktop{display:none}}
 
 @media (prefers-reduced-motion:no-preference) {
@@ -111,7 +123,7 @@ body{font-family:AtelierBody,MWMalayalam,MWHindi,sans-serif}
 }
 @keyframes industry-depth{from{transform:translateY(-3%) scale(1.09)}to{transform:translateY(3%) scale(1.09)}}
 @keyframes panel-in{from{opacity:.7;translate:0 4px}}
-.economy .seal,.economy .dust i{animation:none!important}
+.economy .dust i{animation:none!important}
 
 /* Give the existing emblem a continuous backdrop across the opening spread. */
 .campaign::before {
@@ -259,7 +271,8 @@ header {backdrop-filter:blur(20px);box-shadow:0 6px 28px #0001}
 .plan-detail li::marker {color:var(--accent)}
 .plan-grid:not(.compare) .plan .plan-link {margin-top:auto}
 .plan-grid .plan h3 {margin:0}
-.plan-grid .plan-link {color:var(--ink);font-weight:650}
+.plan-grid .plan-link {font-weight:650}
+.plan-grid:not(.detailed) .plan-link {color:var(--ink)}
 .plan-grid:not(.compare) .plan:hover {border-color:var(--accent)}
 :is([data-device=mobile] .project-card,.case-stage[data-device=mobile]) .hardware .screen {display:none}
 :is([data-device=mobile] .project-card,.case-stage[data-device=mobile]) .hardware .handset {display:block;position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1/2;border-radius:14px}

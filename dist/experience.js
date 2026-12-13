@@ -15,17 +15,33 @@ const enhanceImages=()=>{
 enhanceImages();
 const hero=one('.seal-stage');
 if(hero){
-  const observer=new IntersectionObserver(async ([entry])=>{
-    hero.classList.toggle('awake',entry.isIntersecting && !document.hidden);
-    if(modest || !entry.isIntersecting)return;
-    observer.disconnect();
+  // Keep CSS motion independent of the optional canvas and pointer enhancements.
+  let visible = !('IntersectionObserver' in window);
+  let requested = false;
+  let setActive;
+  function syncHero(){
+    const awake = visible && !document.hidden && !reduce.matches;
+    hero.classList.toggle('awake',awake);
+    setActive?.(awake);
+    if(awake && !requested){
+      requested = true;
+      loadEmblem();
+    }
+  }
+  async function loadEmblem(){
     const {mountEmblem}=await import('./emblem.js');
-    mountEmblem(hero);
-  });observer.observe(hero);
-  if(modest)document.addEventListener('visibilitychange',()=>{
-    if(document.hidden)hero.classList.remove('awake');
-    else {observer.unobserve(hero);observer.observe(hero)}
-  });
+    setActive = mountEmblem(hero,modest);
+    syncHero();
+  }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(([entry])=>{
+      visible=entry.isIntersecting;
+      syncHero();
+    }).observe(hero);
+  }
+  document.addEventListener('visibilitychange',syncHero);
+  reduce.addEventListener('change',syncHero);
+  syncHero();
 }
 function selectTab(tab,focus=false){
   all('[role=tab]',tab.parentElement).forEach(b=>{
@@ -105,18 +121,6 @@ if(process){
   nav.forEach((b,i)=>b.onclick=()=>{clicked=true;rows[i].scrollIntoView({block:'center'});step(i);requestAnimationFrame(()=>requestAnimationFrame(()=>clicked=false))});
   const io=new IntersectionObserver(entries=>{if(clicked)return;const entry=entries.filter(e=>e.isIntersecting).at(-1);if(entry)step(rows.indexOf(entry.target))},{rootMargin:'-35% 0px -45%'});rows.forEach(r=>io.observe(r));
 }
-document.addEventListener('submit',e=>{
-  const f=e.target;if(!f.matches('.plan-form'))return;e.preventDefault();
-  if (one('[data-next]',f) && !one('[data-next]',f).hidden) {one('[data-next]',f).click();return}
-  const dialog=one('.mw-chooser');
-  for(const a of all('.mw-choice',dialog)){
-    const url=new URL(a.dataset.original||a.href);a.dataset.original||=a.href;
-    const lines=all('label',f).map(label=>one('span',label).textContent+': '+one('input,select',label).value);
-    url.searchParams.set('text',url.searchParams.get('text')+'\n'+lines.join('\n'));a.href=url.href;
-  }
-  dialog.showModal();
-});
-document.addEventListener('close',e=>{if(e.target.matches('.mw-chooser'))all('[data-original]',e.target).forEach(a=>a.href=a.dataset.original)},true);
 if(!reduce.matches && !modest){
   const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ready');io.unobserve(e.target)}}));all('.section').forEach(s=>{s.classList.add('reveal');io.observe(s)});
   all('[data-tilt]').forEach(card=>{
@@ -131,6 +135,3 @@ if(magnet && matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce.m
   magnet.onpointermove=e=>{const r=magnet.getBoundingClientRect();magnet.style.setProperty('--mx',(e.clientX-r.left-r.width/2)*.055+'px');magnet.style.setProperty('--my',(e.clientY-r.top-r.height/2)*.07+'px')};
   magnet.onpointerleave=()=>{magnet.style.removeProperty('--mx');magnet.style.removeProperty('--my')};
 }
-
-const plannerSubmit=one('.plan-form button[type=submit]');
-if(plannerSubmit)plannerSubmit.disabled=false;
