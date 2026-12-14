@@ -18,29 +18,40 @@ class Handler(SimpleHTTPRequestHandler):
         pass
 
 
+def check_travel(page):
+    # Measure the rendered centre. A change in width alone can mask a stuck logo.
+    logo = page.locator(".seal img")
+    wide = page.viewport_size["width"] >= 721
+    width = logo.bounding_box()["width"]
+    xs, ys = [], []
+    deadline = monotonic() + 5.8
+    while monotonic() < deadline:
+        box = logo.bounding_box()
+        xs.append(box["x"] + box["width"] / 2)
+        ys.append(box["y"] + box["height"] / 2)
+        if max(ys) - min(ys) > width * .08 and (not wide or max(xs) - min(xs) > width * .1):
+            return
+        page.wait_for_timeout(150)
+    raise AssertionError(f"Insufficient logo travel at {width}px: {max(xs)-min(xs)}, {max(ys)-min(ys)}")
+
+
 def check_motion(page, origin):
     page.goto(origin + "/en/")
     stage = page.locator(".seal-stage")
     page.wait_for_selector(".seal-stage.awake")
     # Sample the logo itself after the one-off entrance with no pointer input.
     page.wait_for_timeout(1350)
-    logo = page.locator(".seal img")
-    first = logo.bounding_box()
-    deadline = monotonic() + 4
-    while monotonic() < deadline:
-        page.wait_for_timeout(150)
-        now = logo.bounding_box()
-        if abs(now["y"] - first["y"]) > 5 or abs(now["width"] - first["width"]) > 5:
-            break
-    else:
-        raise AssertionError("Emblem remained still after entrance")
+    check_travel(page)
+    if page.viewport_size["width"] >= 721:
+        deck = page.locator(".studio-deck").bounding_box()
+        page.mouse.move(deck["x"] + deck["width"] * .2, deck["y"] + 120)
+        page.wait_for_function("parseFloat(document.querySelector('.seal-stage').style.getPropertyValue('--turn')) < -3")
     art = page.locator(".deck-art").bounding_box()
     page.mouse.move(art["x"] + art["width"] * .8, art["y"] + art["height"] * .3)
-    page.locator('.seal-stage[style*="--turn"]').wait_for()
-    assert stage.evaluate("el => parseFloat(el.style.getPropertyValue('--turn'))") > 3
+    page.wait_for_function("parseFloat(document.querySelector('.seal-stage').style.getPropertyValue('--turn')) > 3")
     page.evaluate("scrollTo({top:document.body.scrollHeight,behavior:'instant'})")
     page.wait_for_selector(".seal-stage.awake", state="detached")
-    assert page.locator(".seal").evaluate("el => getComputedStyle(el).animationPlayState") == "paused"
+    assert page.locator(".seal").evaluate("el => getComputedStyle(el).animationPlayState.split(', ').every(s => s === 'paused')")
     page.evaluate("scrollTo({top:0,behavior:'instant'})")
     page.wait_for_selector(".seal-stage.awake")
     page.emulate_media(reduced_motion="reduce")
@@ -49,6 +60,13 @@ def check_motion(page, origin):
     assert stage.evaluate("el => parseFloat(el.style.getPropertyValue('--turn'))") == 0
     page.emulate_media(reduced_motion="no-preference")
     page.wait_for_selector(".seal-stage.awake")
+    if page.viewport_size["width"] == 1440:
+        page.reload()
+        page.wait_for_selector(".seal-stage.awake")
+        check_travel(page)
+        page.locator('[data-slide-choice="1"]').click()
+        page.wait_for_timeout(850)
+        check_travel(page)
 
 
 def check_input(page, field, text):
@@ -203,8 +221,8 @@ def run(origin):
             p.on("response", lambda res: errors.append((res.status, res.url)) if res.status >= 400 else None)
             return p
 
-        for width in (1440, 980):
-            page = create(width, has_touch=width == 980)
+        for width in (1440, 980, 390):
+            page = create(width, has_touch=width < 1440)
             if width == 980:
                 page.add_init_script("Object.defineProperty(navigator, 'hardwareConcurrency', {get:()=>2})")
             check_motion(page, origin)
