@@ -35,6 +35,30 @@ The production canonical origin is `https://marketingwizards.in`. Navigation and
 
 After preview approval, merge the feature branch into main to run the GitHub Pages build. In repository Settings → Pages, set the custom domain to `marketingwizards.in` only after obtaining control of that exact domain. Follow GitHub’s Pages DNS instructions at your registrar, verify DNS, and enable HTTPS. The CNAME file by itself does not configure a custom domain on a GitHub Actions deployment. A separately registered domain containing “kerala” would require different DNS, CNAME and canonical settings.
 
+## Protect the publishing branch
+
+The **Verify website** job builds and checks pull requests with read-only permissions.
+On `main`, the workflow uploads the checked site. A separate job with Pages deployment
+permissions publishes the artifact without checking out the repository.
+
+Once this workflow is on `main` and **Verify website** has passed, download
+[`protect-main.json`](.github/protect-main.json). In **Settings → Rules → Rulesets**,
+choose **New ruleset → Import a ruleset**, select the file, review the target
+and set enforcement to **Active** before saving. Confirm it appears on the
+[rules page](https://github.com/ansil73/Marketing-wizard/rules).
+Committing this file alone does not activate the GitHub rule.
+
+The rule blocks deletion and force pushes on `main`, requires a pull request
+with conversations resolved, and requires the GitHub Actions check on an up-to-date
+branch. The owner can merge without a second reviewer. Keep the check name in
+sync with the active rule if you rename it. Restrict the `github-pages`
+environment to the branch `main` under **Settings → Environments**.
+
+Keep credentials outside the repository. The verifier rejects symlinks, hard
+links, hidden paths and unapproved file types in `dist/`. Review the public file
+list in `scripts/verify.py` before introducing new formats. See [SECURITY.md](SECURITY.md)
+for private reporting and incident response.
+
 ## Browser checks
 
 The planner and contact form share validation in `dist/contact.js`. The Business type and What does your business need? fields strip Unicode numbers after typing, pasting or completing an input composition. They need at least one letter. The optional business name, phone number and budget are separate fields.
